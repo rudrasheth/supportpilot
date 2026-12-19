@@ -32,15 +32,18 @@ export function toApiError(status, body) {
 
 const NETWORK_ERROR = new ApiError(0, 'NETWORK', "Can't reach the server. Check your connection.");
 
+// Use VITE_API_URL for production, fallback to relative path for development proxy
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+
 /** fetch for /api, with the session cookie, JSON in/out and ApiError on failure. */
 export async function request(path, { method = 'GET', body, signal } = {}) {
   const isForm = body instanceof FormData;
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_BASE_URL}/api${path}`, {
       method,
       signal,
-      credentials: 'same-origin',
+      credentials: API_BASE_URL ? 'include' : 'same-origin',
       headers: body !== undefined && !isForm ? { 'Content-Type': 'application/json' } : undefined,
       body: isForm || body === undefined ? body : JSON.stringify(body),
     });
