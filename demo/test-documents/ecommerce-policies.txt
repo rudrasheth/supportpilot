@@ -1,0 +1,210 @@
+FASHIONHUB ONLINE STORE - POLICIES & TERMS
+
+SHIPPING POLICY
+
+Domestic Shipping (United States):
+- Standard Shipping (5-7 business days): $5.99 for orders under $50, FREE for orders over $50
+- Express Shipping (2-3 business days): $14.99
+- Overnight Shipping (next business day): $29.99
+
+International Shipping:
+- Canada: 7-10 business days, starting at $12.99
+- Europe: 10-15 business days, starting at $19.99
+- Asia & Australia: 12-20 business days, starting at $24.99
+- Rest of World: 15-25 business days, starting at $29.99
+
+We ship Monday through Friday, excluding holidays. Orders placed after 2 PM EST will be processed the next business day.
+
+Tracking: All orders include tracking numbers sent to your email within 24 hours of shipment.
+
+---
+
+RETURN & EXCHANGE POLICY
+
+30-Day Return Window:
+You have 30 days from the date of delivery to return items for a full refund or exchange. Items must be unworn, unwashed, with original tags attached.
+
+Return Process:
+1. Log into your account and initiate a return request
+2. Print the prepaid return label (US customers only)
+3. Pack items securely with the return form
+4. Drop off at any USPS location
+5. Refund processed within 5-7 business days after we receive your return
+
+Non-Returnable Items:
+- Final sale items (marked as "FINAL SALE" on product page)
+- Intimate apparel (underwear, swimwear)
+- Earrings and body jewelry
+- Beauty products (opened or used)
+- Gift cards
+
+International Returns:
+International customers are responsible for return shipping costs. We recommend using a trackable shipping method. Customs duties are non-refundable.
+
+Exchanges:
+Free exchanges for different sizes or colors (US only). International customers: please return for refund and place a new order.
+
+---
+
+PRIVACY POLICY
+
+Information We Collect:
+- Personal Information: Name, email, shipping address, phone number, payment information
+- Browsing Data: IP address, browser type, pages visited, time spent on site
+- Marketing Preferences: Email subscription status, communication preferences
+
+How We Use Your Information:
+- Process and fulfill your orders
+- Send order confirmations and shipping updates
+- Provide customer service
+- Send marketing emails (you can unsubscribe anytime)
+- Improve our website and services
+- Prevent fraud and enhance security
+
+Information Sharing:
+We DO NOT sell your personal information to third parties. We only share data with:
+- Payment processors (Stripe, PayPal) to process transactions
+- Shipping carriers (USPS, FedEx, UPS) to deliver orders
+- Marketing platforms (Mailchimp) for email campaigns
+- Analytics services (Google Analytics) to understand website usage
+
+Data Security:
+We use industry-standard SSL encryption to protect your payment information. All sensitive data is encrypted and stored securely. We comply with PCI DSS standards for payment card security.
+
+Your Rights:
+- Access your personal data
+- Request data deletion
+- Opt-out of marketing emails
+- Update your information anytime
+
+We retain your data for 7 years for accounting purposes, unless you request earlier deletion.
+
+---
+
+PAYMENT TERMS
+
+Accepted Payment Methods:
+- All major credit cards (Visa, Mastercard, American Express, Discover)
+- PayPal
+- Apple Pay, Google Pay, Shop Pay
+- Afterpay (for orders $35-$1,000, buy now pay later in 4 interest-free installments)
+- Gift cards and store credit
+
+Payment Security:
+All payments are processed through encrypted, PCI-compliant payment gateways. We never store your complete credit card information on our servers.
+
+Pricing:
+- All prices are in USD
+- Prices are subject to change without notice
+- Sale prices are valid while supplies last
+- We reserve the right to limit quantities
+
+Taxes:
+Sales tax will be applied based on your shipping address as required by law. The final total including taxes will be shown before you complete your purchase.
+
+Failed Payments:
+If your payment is declined, please verify your payment information and try again. After 3 failed attempts, your order will be automatically cancelled.
+
+---
+
+CANCELLATION POLICY
+
+Order Cancellation:
+You can cancel your order within 1 hour of placing it by contacting customer service immediately at orders@fashionhub.com or calling 1-888-FASHION-1.
+
+After 1 hour, orders enter processing and cannot be cancelled. You will need to wait for delivery and initiate a return instead.
+
+Pre-Order Cancellations:
+Pre-orders can be cancelled anytime before the item ships. Once shipped, standard return policy applies.
+
+---
+
+WARRANTY POLICY
+
+Quality Guarantee:
+We stand behind the quality of our products. If you receive a defective or damaged item, we will replace it free of charge or issue a full refund.
+
+Defect Reporting:
+Contact us within 14 days of receiving a defective item with photos showing the defect. We'll arrange a free replacement or refund immediately.
+
+This warranty does not cover:
+- Normal wear and tear
+- Damage from misuse or improper care
+- Items damaged after delivery
+- Products not purchased directly from FashionHub
+
+---
+
+CUSTOMER SERVICE
+
+Contact Information:
+- Email: support@fashionhub.com (Response within 24 hours)
+- Phone: 1-888-FASHION-1 (1-888-327-4466)
+- Live Chat: Available on our website Mon-Fri 9 AM - 8 PM EST, Sat-Sun 10 AM - 6 PM EST
+- Mail: FashionHub Customer Service, 1234 Fashion Avenue, New York, NY 10001
+
+Response Times:
+- Email: Within 24 hours on business days
+- Phone: Immediate assistance during business hours
+- Chat: Immediate response during operating hours
+- Social Media: Within 4 hours during business hours
+
+We're closed on major US holidays: New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, Christmas Day.
+
+---
+
+PROMOTIONAL CODES & DISCOUNTS
+
+Promo Code Usage:
+- One promo code per order
+- Cannot be combined with other offers unless explicitly stated
+- Cannot be applied to previous purchases
+- Cannot be used on gift cards
+- Must be entered at checkout before completing payment
+- Case-sensitive (enter exactly as shown)
+
+Expiration:
+All promotional codes have expiration dates. Expired codes cannot be honored even if you placed an order with them.
+
+Minimum Purchase:
+Some codes require a minimum purchase amount before discounts are applied. This will be clearly stated in the promotion terms.
+
+---
+
+INTELLECTUAL PROPERTY
+
+Copyright:
+All content on FashionHub.com including text, images, logos, graphics, and product descriptions is owned by FashionHub or our suppliers and protected by copyright laws.
+
+Trademark:
+"FashionHub" and our logo are registered trademarks. Unauthorized use is prohibited.
+
+User Content:
+By submitting reviews, photos, or other content to our site, you grant us a non-exclusive, royalty-free license to use, display, and distribute that content for marketing purposes.
+
+---
+
+TERMS OF SERVICE
+
+Account Responsibility:
+You are responsible for maintaining the confidentiality of your account password. You must notify us immediately of any unauthorized use of your account.
+
+Prohibited Activities:
+- Using our website for any illegal purpose
+- Attempting to hack or disrupt our services
+- Scraping or copying content without permission
+- Creating multiple accounts to abuse promotions
+- Reselling products for commercial purposes without authorization
+
+Limitation of Liability:
+FashionHub is not liable for any indirect, incidental, or consequential damages arising from use of our website or products. Our total liability is limited to the amount you paid for the product in question.
+
+Governing Law:
+These terms are governed by the laws of the State of New York, USA. Any disputes will be resolved in New York courts.
+
+Changes to Terms:
+We reserve the right to update these policies at any time. Changes will be posted on our website with the "Last Updated" date. Continued use of our website constitutes acceptance of updated terms.
+
+LAST UPDATED: December 15, 2024
+
+For questions about these policies, contact legal@fashionhub.com

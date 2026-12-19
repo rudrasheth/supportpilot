@@ -1,0 +1,9 @@
+# Copy these to Vercel Dashboard for FRONTEND (supportpilot)
+# Settings → Environment Variables → Add for Production
+
+# IMPORTANT: Update with your actual backend API URL after deploying backend
+VITE_API_URL=https://your-backend-api.vercel.app
+VITE_WIDGET_URL=https://your-backend-api.vercel.app/widget.js
+
+# Optional demo site key (can skip for now)
+VITE_DEMO_SITE_KEY=

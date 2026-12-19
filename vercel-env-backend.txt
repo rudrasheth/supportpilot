@@ -1,0 +1,26 @@
+# Copy these to Vercel Dashboard for BACKEND (supportpilot-api)
+# Settings → Environment Variables → Add for Production
+
+NODE_ENV=production
+PORT=4000
+TRUST_PROXY=1
+
+MONGODB_URI=mongodb+srv://rudrasheth2201_db_user:qa3B8qBsEmYZgUOG@cluster0.znmvawg.mongodb.net/supportpilot?retryWrites=true&w=majority
+
+# Generate new JWT secret for production! Use:
+# node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+JWT_SECRET=GENERATE_NEW_SECRET_FOR_PRODUCTION
+JWT_EXPIRES_IN=7d
+
+# IMPORTANT: Update this after deploying frontend!
+CLIENT_ORIGIN=https://your-frontend-url.vercel.app
+
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=AIzaSyAb8RN6IFimCIxR8SVCClQlGB3AG6QzRN1qbf5D-sGMwAUBd2cg
+CHAT_MODEL=gemini-2.0-flash-exp
+EMBEDDING_MODEL=text-embedding-004
+EMBEDDING_DIM=768
+
+# Use atlas for production (requires Vector Search Index to be created)
+VECTOR_STRATEGY=atlas
+VECTOR_INDEX_NAME=chunk_vector_index
