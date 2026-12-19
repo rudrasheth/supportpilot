@@ -6,8 +6,14 @@ import { isProduction, SESSION_TTL_MS } from '../config/env.js';
 export const SESSION_COOKIE = isProduction ? '__Host-sp_session' : 'sp_session';
 
 // httpOnly: page scripts (and any XSS) can't read the token.
-// sameSite 'lax': the browser won't send it on cross-site POSTs, the main CSRF vector.
-const cookieOptions = { httpOnly: true, sameSite: 'lax', secure: isProduction, path: '/' };
+// sameSite 'none' in production for cross-domain, 'lax' for local dev.
+// In production with separate domains, we need 'none' + secure for cookies to work.
+const cookieOptions = { 
+  httpOnly: true, 
+  sameSite: isProduction ? 'none' : 'lax', 
+  secure: isProduction, 
+  path: '/' 
+};
 
 export function setSessionCookie(res, token) {
   res.cookie(SESSION_COOKIE, token, { ...cookieOptions, maxAge: SESSION_TTL_MS });
