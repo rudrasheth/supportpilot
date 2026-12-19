@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chai &amp; Code Café — Indiranagar, Bengaluru</title>
+    <meta
+      name="description"
+      content="A neighbourhood café for slow chai, fast Wi-Fi and people who write code."
+    />
+    <!--
+      This is a *customer's* website, styled its own way on purpose: the SupportPilot widget in the
+      corner keeps its own look because it renders inside a Shadow DOM.
+    -->
+    <style>
+      :root {
+        --cream: #fbf4e8;
+        --brown: #3b2a1e;
+        --clay: #b5562f;
+        --leaf: #55704a;
+        --line: #e5d6bf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--brown);
+        font:
+          17px/1.6 Georgia,
+          'Times New Roman',
+          serif;
+      }
+      a {
+        color: var(--clay);
+      }
+      header,
+      section,
+      footer {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-top: 28px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--brown);
+      }
+      .logo {
+        font-size: 26px;
+        font-weight: bold;
+        letter-spacing: -0.5px;
+      }
+      nav a {
+        margin-left: 18px;
+        font:
+          15px/1 system-ui,
+          sans-serif;
+        text-decoration: none;
+      }
+      .hero {
+        padding-top: 64px;
+        padding-bottom: 48px;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(38px, 6vw, 64px);
+        line-height: 1.05;
+      }
+      .hero p {
+        max-width: 560px;
+        font-size: 20px;
+      }
+      .tag {
+        display: inline-block;
+        margin-bottom: 18px;
+        padding: 4px 12px;
+        border: 1px solid var(--leaf);
+        border-radius: 99px;
+        color: var(--leaf);
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+      h2 {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 30px;
+      }
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 8px 40px;
+        padding: 0;
+        list-style: none;
+      }
+      .menu li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dotted var(--line);
+      }
+      .price {
+        font-family: system-ui, sans-serif;
+        color: var(--clay);
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 32px;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      td {
+        padding: 4px 24px 4px 0;
+      }
+      footer {
+        margin-top: 72px;
+        padding-top: 20px;
+        padding-bottom: 120px;
+        border-top: 2px solid var(--brown);
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="logo">Chai &amp; Code</span>
+      <nav aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="tag">Indiranagar, Bengaluru · since 2019</span>
+        <h1>Slow chai.<br />Fast Wi-Fi.</h1>
+        <p>
+          A neighbourhood café for people who write code, write novels, or just want a proper cup of
+          masala chai. Questions? Press <strong>ASK</strong> in the corner — our assistant knows the
+          menu, the hours and the house rules.
+        </p>
+      </section>
+
+      <section id="menu">
+        <h2>On the menu</h2>
+        <ul class="menu">
+          <li><span>Masala chai (cutting / full)</span><span class="price">₹40 / ₹70</span></li>
+          <li><span>Filter coffee</span><span class="price">₹80</span></li>
+          <li><span>Cold brew, jaggery tonic</span><span class="price">₹180</span></li>
+          <li><span>Bun maska</span><span class="price">₹90</span></li>
+          <li><span>Paneer kathi roll</span><span class="price">₹220</span></li>
+          <li><span>Debugger's breakfast</span><span class="price">₹260</span></li>
+        </ul>
+      </section>
+
+      <section id="hours" class="two-col">
+        <div>
+          <h2>Hours</h2>
+          <table>
+            <tr>
+              <td>Mon – Fri</td>
+              <td>7:30 am – 10 pm</td>
+            </tr>
+            <tr>
+              <td>Sat – Sun</td>
+              <td>9 am – 11 pm</td>
+            </tr>
+          </table>
+        </div>
+        <div id="visit">
+          <h2>Visit</h2>
+          <p>
+            12th Main Road, HAL 2nd Stage<br />
+            Indiranagar, Bengaluru 560038<br />
+            Five minutes from Indiranagar metro.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Our story</h2>
+        <p>
+          Two engineers got tired of choosing between good chai and a working plug socket, so they
+          opened a café with both. Every Thursday evening is <em>Code &amp; Chai</em> — bring a side
+          project, meet the neighbours.
+        </p>
+      </section>
+    </main>
+
+    <footer>© Chai &amp; Code Café · This is a demo site for SupportPilot.</footer>
+
+    <!-- The only line a business adds. Replace the key with your bot's (Dashboard → Install). -->
+    <script
+      src="http://localhost:4000/widget.js"
+      data-site-key="PASTE_YOUR_SITE_KEY"
+      async
+    ></script>
+  </body>
+</html>

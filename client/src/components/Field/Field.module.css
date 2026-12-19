@@ -1,0 +1,47 @@
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.control {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--card);
+  border: var(--border-strong);
+  border-radius: var(--radius);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.control::placeholder {
+  color: var(--graphite);
+}
+
+textarea.control {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.invalid {
+  border-color: var(--oxblood);
+}
+
+.hint,
+.error {
+  font-size: 13px;
+}
+
+.hint {
+  color: var(--graphite);
+}
+
+.error {
+  color: var(--oxblood);
+}

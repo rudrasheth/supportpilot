@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SupportPilot — design options</title>
+    <!-- Throwaway preview for choosing a direction. Safe to delete once one is picked. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Public+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px 24px 80px;
+        background: #d8d8d4;
+        font: 15px/1.5 system-ui, sans-serif;
+        color: #111;
+      }
+      .page-title {
+        max-width: 1180px;
+        margin: 0 auto 8px;
+        font: 700 28px/1.2 system-ui, sans-serif;
+      }
+      .page-intro {
+        max-width: 1180px;
+        margin: 0 auto 32px;
+        color: #444;
+      }
+      .option-label {
+        max-width: 1180px;
+        margin: 48px auto 12px;
+        font: 700 13px/1 system-ui, sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #333;
+      }
+      .option-label small {
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+        color: #555;
+      }
+
+      /* ---------- One mock landing hero, themed by variables ---------- */
+      .mock {
+        position: relative;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 40px 40px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        border-radius: 4px;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+        margin-bottom: 44px;
+        border-bottom: var(--rule);
+      }
+      .brand {
+        font: var(--brand-font);
+        text-transform: var(--brand-case, none);
+        letter-spacing: var(--brand-track, 0);
+      }
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        font: 500 13px/1 var(--font-mono);
+        color: var(--muted);
+      }
+      .cta {
+        padding: 10px 16px;
+        background: var(--accent);
+        color: var(--on-accent);
+        border: var(--cta-border);
+        border-radius: var(--radius);
+        box-shadow: var(--cta-shadow, none);
+        font: 600 13px/1 var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .eyebrow {
+        font: 500 12px/1 var(--font-mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        max-width: 15ch;
+        margin: 14px 0 16px;
+        font: var(--h1-font);
+        letter-spacing: var(--h1-track, -0.02em);
+        text-transform: var(--h1-case, none);
+        text-shadow: var(--h1-shadow, none);
+      }
+      .hl {
+        background: var(--hl-bg, transparent);
+        color: var(--hl-color, inherit);
+        padding: var(--hl-pad, 0);
+        font-style: var(--hl-style, normal);
+      }
+      .lede {
+        max-width: 52ch;
+        margin: 0 0 32px;
+        font-size: 18px;
+        color: var(--muted);
+      }
+
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .col {
+        padding: 18px;
+        background: var(--surface);
+        border: var(--panel-border);
+        border-radius: var(--radius);
+      }
+      .col-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        font: 600 11px/1 var(--font-mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .verdict {
+        padding: 3px 8px;
+        border-radius: 99px;
+        font-weight: 600;
+      }
+      .verdict.bad {
+        background: var(--bad);
+        color: var(--on-status);
+      }
+      .verdict.good {
+        background: var(--good);
+        color: var(--on-status);
+      }
+      .bubble {
+        max-width: 92%;
+        margin-bottom: 10px;
+        padding: 9px 12px;
+        border-radius: var(--radius);
+        font-size: 14px;
+      }
+      .q {
+        margin-left: auto;
+        background: var(--ink);
+        color: var(--bg);
+        width: fit-content;
+      }
+      .a {
+        background: var(--bubble-bg);
+        border-left: 2px solid var(--ink);
+      }
+      .liar .a {
+        text-decoration: line-through;
+        text-decoration-color: var(--bad);
+        text-decoration-thickness: 2px;
+        opacity: 0.75;
+      }
+      .cite {
+        font: 600 0.72em/0 var(--font-mono);
+        vertical-align: super;
+        color: var(--cite);
+      }
+      .footnote {
+        margin-top: 6px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        font: 400 12px/1.4 var(--font-mono);
+        color: var(--muted);
+      }
+      .bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-top: 28px;
+        gap: 20px;
+      }
+      .swatches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .swatch {
+        display: grid;
+        gap: 4px;
+        font: 400 11px/1.2 var(--font-mono);
+        color: var(--muted);
+      }
+      .swatch i {
+        display: block;
+        width: 56px;
+        height: 30px;
+        border: 1px solid var(--line);
+        border-radius: 2px;
+      }
+      .launcher {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+        padding: 14px 18px;
+        background: var(--launcher-bg);
+        color: var(--launcher-fg);
+        border: var(--launcher-border);
+        border-radius: var(--radius);
+        box-shadow: var(--launcher-shadow, none);
+        font: 700 13px/1 var(--font-mono);
+        letter-spacing: 0.14em;
+      }
+      .launcher i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--dot);
+      }
+
+      /* ---------- 1. Signal Box ---------- */
+      .t-signal {
+        --bg: #e4e5e1;
+        --surface: #f3f3f0;
+        --bubble-bg: #ffffff;
+        --ink: #141618;
+        --muted: #5e646a;
+        --line: #c9cbc6;
+        --accent: #f5c400;
+        --on-accent: #141618;
+        --good: #1e7a4c;
+        --bad: #c2321b;
+        --on-status: #ffffff;
+        --cite: #141618;
+        --dot: #f5c400;
+        --radius: 2px;
+        --rule: 2px solid #141618;
+        --panel-border: 2px solid #141618;
+        --cta-border: 2px solid #141618;
+        --cta-shadow: 3px 3px 0 #141618;
+        --font-body: 'IBM Plex Sans', sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --brand-font: 800 20px/1 'Archivo', sans-serif;
+        --brand-case: uppercase;
+        --brand-track: 0.02em;
+        --h1-font: 900 64px/0.95 'Archivo', sans-serif;
+        --h1-case: uppercase;
+        --h1-track: -0.01em;
+        --hl-bg: #f5c400;
+        --hl-pad: 0 8px;
+        --launcher-bg: #141618;
+        --launcher-fg: #f3f3f0;
+        --launcher-border: 2px solid #141618;
+        --launcher-shadow: 4px 4px 0 #f5c400;
+      }
+      .t-signal h1 {
+        font-stretch: 125%;
+      }
+      /* Hazard stripe along the top, like a level-crossing barrier. */
+      .t-signal::before {
+        content: '';
+        display: block;
+        height: 10px;
+        margin: 0 -40px;
+        background: repeating-linear-gradient(-45deg, #141618 0 14px, #f5c400 14px 28px);
+      }
+
+      /* ---------- 2. Riso Print ---------- */
+      .t-riso {
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --bubble-bg: #f6f4ef;
+        --ink: #111111;
+        --muted: #5b5853;
+        --line: #e2ded5;
+        --accent: #ff4fa3;
+        --on-accent: #111111;
+        --good: #00a19a;
+        --bad: #ff4fa3;
+        --on-status: #111111;
+        --cite: #00837d;
+        --dot: #ff4fa3;
+        --radius: 10px;
+        --rule: 1px solid #111111;
+        --panel-border: 1.5px solid #111111;
+        --cta-border: 1.5px solid #111111;
+        --font-body: 'Public Sans', sans-serif;
+        --font-mono: 'Space Mono', monospace;
+        --brand-font: 700 20px/1 'Space Grotesk', sans-serif;
+        --h1-font: 700 64px/0.98 'Space Grotesk', sans-serif;
+        --h1-shadow: 4px 3px 0 rgba(255, 79, 163, 0.55), -3px -2px 0 rgba(0, 161, 154, 0.45);
+        --hl-color: #00a19a;
+        --launcher-bg: #ff4fa3;
+        --launcher-fg: #111111;
+        --launcher-border: 1.5px solid #111111;
+        --launcher-shadow: 4px 4px 0 #00a19a;
+      }
+
+      /* ---------- 3. Ledger ---------- */
+      .t-ledger {
+        --bg: #eef2ec;
+        --surface: #f7f9f5;
+        --bubble-bg: #ffffff;
+        --ink: #0f2a1f;
+        --muted: #4f6457;
+        --line: #c9d6cc;
+        --accent: #b3261e;
+        --on-accent: #ffffff;
+        --good: #3d6b4f;
+        --bad: #b3261e;
+        --on-status: #ffffff;
+        --cite: #b3261e;
+        --dot: #b3261e;
+        --radius: 3px;
+        --rule: 1px solid #0f2a1f;
+        --panel-border: 1px solid #0f2a1f;
+        --cta-border: 1px solid #b3261e;
+        --font-body: 'IBM Plex Sans', sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+        --brand-font: 600 22px/1 'Newsreader', serif;
+        --h1-font: 500 66px/1 'Newsreader', serif;
+        --hl-color: #b3261e;
+        --hl-style: italic;
+        --launcher-bg: #0f2a1f;
+        --launcher-fg: #eef2ec;
+        --launcher-border: 1px solid #0f2a1f;
+        /* Ruled ledger paper with a red margin line. */
+        background-image:
+          linear-gradient(90deg, transparent 23px, rgba(179, 38, 30, 0.35) 23px 24px, transparent 24px),
+          repeating-linear-gradient(transparent 0 31px, #c9d6cc 31px 32px);
+      }
+
+      /* ---------- 4. Night Desk ---------- */
+      .t-night {
+        --bg: #0e0f0e;
+        --surface: #171917;
+        --bubble-bg: #1f221f;
+        --ink: #ece7dc;
+        --muted: #9b968b;
+        --line: #2b2e2b;
+        --accent: #ffb547;
+        --on-accent: #0e0f0e;
+        --good: #6bd49a;
+        --bad: #ff7a5c;
+        --on-status: #0e0f0e;
+        --cite: #ffb547;
+        --dot: #6bd49a;
+        --radius: 2px;
+        --rule: 1px solid #2b2e2b;
+        --panel-border: 1px solid #3a3d3a;
+        --cta-border: 1px solid #ffb547;
+        --font-body: 'Instrument Sans', sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --brand-font: 700 18px/1 'JetBrains Mono', monospace;
+        --h1-font: 700 56px/1.02 'JetBrains Mono', monospace;
+        --h1-track: -0.03em;
+        --hl-color: #ffb547;
+        --launcher-bg: #171917;
+        --launcher-fg: #ffb547;
+        --launcher-border: 1px solid #ffb547;
+      }
+      .t-night .q {
+        background: #ffb547;
+        color: #0e0f0e;
+      }
+
+      /* ---------- Layout sketches B, C, D (in Signal Box colours) ---------- */
+      .sketches {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .sketch {
+        padding: 16px;
+        background: #e4e5e1;
+        border: 2px solid #141618;
+        border-radius: 2px;
+        font-family: 'IBM Plex Sans', sans-serif;
+        color: #141618;
+      }
+      .sketch h3 {
+        margin: 0 0 4px;
+        font: 800 15px/1.2 'Archivo', sans-serif;
+        text-transform: uppercase;
+      }
+      .sketch p {
+        margin: 0 0 12px;
+        font-size: 13px;
+        color: #5e646a;
+      }
+      .frame {
+        height: 230px;
+        padding: 10px;
+        background: #f3f3f0;
+        border: 1.5px solid #141618;
+        overflow: hidden;
+      }
+      .bar {
+        height: 8px;
+        margin-bottom: 6px;
+        background: #c9cbc6;
+        border-radius: 2px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 8px;
+        height: 100%;
+      }
+      .site {
+        position: relative;
+        padding: 8px;
+        background: #fbf4e8;
+        border: 1px solid #c9cbc6;
+      }
+      .widget {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        width: 58%;
+        padding: 6px;
+        background: #fff;
+        border: 1.5px solid #141618;
+        font: 10px/1.3 'JetBrains Mono', monospace;
+      }
+      .widget b {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .qlist div {
+        padding: 7px 0;
+        border-bottom: 1px solid #c9cbc6;
+        font: 800 13px/1.2 'Archivo', sans-serif;
+        text-transform: uppercase;
+      }
+      .qlist div:nth-child(2) {
+        background: #f5c400;
+        padding-left: 6px;
+      }
+      .qlist small {
+        display: block;
+        font: 400 11px/1.4 'JetBrains Mono', monospace;
+        text-transform: none;
+      }
+      .receipt {
+        width: 70%;
+        margin: 0 auto;
+        padding: 10px;
+        background: #fff;
+        border: 1px dashed #141618;
+        font: 11px/1.7 'JetBrains Mono', monospace;
+      }
+      .receipt div {
+        display: flex;
+        justify-content: space-between;
+      }
+      .receipt .total {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed #141618;
+        font-weight: 700;
+      }
+      @media (max-width: 900px) {
+        .compare,
+        .sketches {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 40px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title" style="font-size: 28px; max-width: none; letter-spacing: 0">
+      SupportPilot — pick a direction
+    </h1>
+    <p class="page-intro">
+      Each block below is the same landing hero (layout A, “Liar vs. Librarian”) in one of the four
+      colour schemes, with the real fonts and the hex values underneath. Layouts B–D are sketched at
+      the bottom.
+    </p>
+
+    <div id="options"></div>
+
+    <p class="option-label">Other layouts <small>— sketched in Signal Box colours</small></p>
+    <div class="sketches">
+      <div class="sketch">
+        <h3>B · Live split-screen</h3>
+        <p>The café site with the real widget answering, headline in a narrow column.</p>
+        <div class="frame">
+          <div class="split">
+            <div class="site">
+              <div class="bar" style="width: 60%"></div>
+              <div class="bar" style="width: 85%"></div>
+              <div class="bar" style="width: 40%"></div>
+              <div class="widget">
+                <b>LINE OPEN · CHAI BOT</b>Open Sunday?<br />→ Yes, from 9 am [1]▍
+              </div>
+            </div>
+            <div>
+              <div
+                style="font: 900 15px/1 Archivo, sans-serif; text-transform: uppercase; margin-bottom: 8px"
+              >
+                Answers from your docs. Or none.
+              </div>
+              <div class="bar" style="background: #f5c400; height: 22px; width: 80%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sketch">
+        <h3>C · “3 a.m. questions” index</h3>
+        <p>A typographic list of real customer questions; each opens to its cited answer.</p>
+        <div class="frame qlist">
+          <div>Are you open on Sunday?</div>
+          <div>
+            Can I bring my dog?<small>Yes — outdoor seating only [1] · faq.md</small>
+          </div>
+          <div>Is there parking?</div>
+          <div>Do you sell bicycles?</div>
+          <div style="border: 0; font: 400 11px/1 'JetBrains Mono', monospace">
+            ANSWERED TONIGHT: 1,204
+          </div>
+        </div>
+      </div>
+      <div class="sketch">
+        <h3>D · Receipt</h3>
+        <p>The whole page is a till receipt of what you get. Memorable, a bit gimmicky.</p>
+        <div class="frame">
+          <div class="receipt">
+            <div style="justify-content: center; font-weight: 700">SUPPORTPILOT</div>
+            <div><span>Answers from your docs</span><span>✓</span></div>
+            <div><span>Footnote citations</span><span>✓</span></div>
+            <div><span>Honest "I don't know"</span><span>✓</span></div>
+            <div><span>Human handoff</span><span>✓</span></div>
+            <div class="total"><span>TOTAL</span><span>1 line of code</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // The same hero rendered four times, once per theme.
+      const THEMES = [
+        {
+          id: 't-signal',
+          name: '1 · Signal Box',
+          note: 'railway / industrial — recommended',
+          headline: 'Most chatbots guess. <span class="hl">Ours checks.</span>',
+          swatches: [
+            ['Concrete', '#E4E5E1'],
+            ['Card', '#F3F3F0'],
+            ['Ink', '#141618'],
+            ['Steel', '#5E646A'],
+            ['Safety yellow', '#F5C400'],
+            ['Signal green', '#1E7A4C'],
+            ['Rail red', '#C2321B'],
+          ],
+        },
+        {
+          id: 't-riso',
+          name: '2 · Riso Print',
+          note: 'risograph zine — playful',
+          headline: 'Answers from <span class="hl">your</span> docs. Or none at all.',
+          swatches: [
+            ['Paper', '#F6F4EF'],
+            ['Ink', '#111111'],
+            ['Fluoro pink', '#FF4FA3'],
+            ['Riso teal', '#00A19A'],
+            ['Line', '#E2DED5'],
+          ],
+        },
+        {
+          id: 't-ledger',
+          name: '3 · Ledger',
+          note: 'bookkeeping — calm and trustworthy',
+          headline: 'Every answer, <span class="hl">accounted for.</span>',
+          swatches: [
+            ['Mint paper', '#EEF2EC'],
+            ['Rule', '#C9D6CC'],
+            ['Forest ink', '#0F2A1F'],
+            ['Ledger red', '#B3261E'],
+            ['Moss', '#3D6B4F'],
+          ],
+        },
+        {
+          id: 't-night',
+          name: '4 · Night Desk',
+          note: 'amber terminal — dark-first, great on video',
+          headline: 'Your FAQ, <span class="hl">on call</span> at 03:00.',
+          swatches: [
+            ['Night', '#0E0F0E'],
+            ['Panel', '#171917'],
+            ['Warm white', '#ECE7DC'],
+            ['Amber', '#FFB547'],
+            ['Phosphor', '#6BD49A'],
+          ],
+        },
+      ];
+
+      const hero = (theme) => `
+        <p class="option-label">${theme.name} <small>— ${theme.note}</small></p>
+        <section class="mock ${theme.id}">
+          <div class="nav">
+            <span class="brand">SupportPilot</span>
+            <span class="nav-links">How it works · Pricing <span class="cta">Start free</span></span>
+          </div>
+          <div class="eyebrow">01 — The difference</div>
+          <h1>${theme.headline}</h1>
+          <p class="lede">SupportPilot answers your customers only from your own documents, cites the
+            source, and says “I don't know” instead of making things up.</p>
+          <div class="compare">
+            <div class="col liar">
+              <div class="col-label">Generic chatbot <span class="verdict bad">Made up</span></div>
+              <div class="bubble q">Do you sell bicycles?</div>
+              <div class="bubble a">Yes! We stock city bikes from ₹12,000 — visit our store today.</div>
+              <div class="bubble q">Open on Sunday?</div>
+              <div class="bubble a">We're open 24/7, every day of the year.</div>
+            </div>
+            <div class="col librarian">
+              <div class="col-label">SupportPilot <span class="verdict good">Checked</span></div>
+              <div class="bubble q">Do you sell bicycles?</div>
+              <div class="bubble a">I don't know that one — it's not in our documents. Leave your email and the team will reply.</div>
+              <div class="bubble q">Open on Sunday?</div>
+              <div class="bubble a">Yes, from 9 am to 11 pm<span class="cite">[1]</span>.
+                <div class="footnote">[1] faq.md — “On Saturday and Sunday we open at 9 am…”</div>
+              </div>
+            </div>
+          </div>
+          <div class="bottom">
+            <div class="swatches">
+              ${theme.swatches.map(([name, hex]) => `<span class="swatch"><i style="background:${hex}"></i>${name}<br>${hex}</span>`).join('')}
+            </div>
+            <span class="launcher"><i></i>ASK</span>
+          </div>
+        </section>`;
+
+      document.getElementById('options').innerHTML = THEMES.map(hero).join('');
+    </script>
+  </body>
+</html>

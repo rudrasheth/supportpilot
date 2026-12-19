@@ -1,0 +1,48 @@
+.docTitle {
+  display: block;
+  font-weight: 500;
+}
+
+.docError {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--oxblood);
+}
+
+.dropzone {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.dropzone:hover,
+.dragging {
+  border-color: var(--signal);
+  background: var(--card);
+}
+
+.dropzone:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.dropTitle {
+  font: 800 18px/1.2 var(--font-display);
+  text-transform: uppercase;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

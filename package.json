@@ -1,0 +1,37 @@
+{
+  "name": "supportpilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An AI support chatbot any website can add with one line of code. Answers only from your own documents.",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client",
+    "widget"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "demo": "vite demo --port 5500",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2"
+  },
+  "overrides": {
+    "mongodb": "^7.9.1"
+  }
+}

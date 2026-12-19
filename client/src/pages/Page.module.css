@@ -1,0 +1,78 @@
+/* Layout helpers shared by the dashboard pages. */
+
+.stack {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.stackTight {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.columns {
+  display: grid;
+  /* min() so a single column never overflows a phone narrower than 320px + padding. */
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.grow {
+  flex: 1 1 240px;
+}
+
+.cardTitle {
+  margin-bottom: var(--space-3);
+  font-size: 20px;
+}
+
+.muted {
+  color: var(--graphite);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-hair);
+}
+
+.listItem:last-child {
+  border-bottom: 0;
+}
+
+.dangerZone {
+  border-color: var(--oxblood);
+}
+
+.snippet {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  background: var(--paper);
+  border: var(--border-hair);
+  border-radius: var(--radius);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

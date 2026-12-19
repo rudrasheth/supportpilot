@@ -1,0 +1,94 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--border-strong);
+  border-radius: var(--radius);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.md {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.sm {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+/* A physical key: hard shadow, and pressing shifts it into the shadow's place. */
+.primary {
+  background: var(--signal);
+  color: var(--on-signal);
+  box-shadow: var(--shadow-key);
+}
+
+.primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.secondary {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.secondary:active:not(:disabled),
+.danger:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+
+.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 4px;
+}
+
+.ghost:hover:not(:disabled) {
+  text-decoration-color: var(--ink);
+}
+
+.danger {
+  background: var(--card);
+  color: var(--oxblood);
+  border-color: var(--oxblood);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--oxblood);
+  color: var(--card);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cursor::after {
+  content: '▍';
+  font-family: var(--font-mono);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

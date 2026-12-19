@@ -1,0 +1,85 @@
+/*
+ * "Signal Box" design tokens. Every colour in the app comes from here — components never use raw
+ * hex values — so the two themes and the fixed accent palette stay consistent.
+ * Concept: the lever frame of a railway signal box / a telephone switchboard. Concrete and
+ * graphite, safety yellow for the one thing to press, signal green / amber / rail red for state.
+ *
+ * Token names are kept from the first design ("signal", "moss"…), so components didn't change;
+ * only the values below did.
+ */
+
+:root {
+  /* "Day shift" */
+  --paper: #e4e5e1; /* concrete: page background */
+  --card: #f3f3f0; /* surfaces */
+  --ink: #141618; /* text, borders */
+  --graphite: #5e646a; /* muted text */
+  --hairline: #c9cbc6; /* dividers */
+  --signal: #f5c400; /* safety yellow: CTAs, active states, live dots. Never used as text. */
+  --moss: #1e7a4c; /* signal green: answered / ready */
+  --ochre: #d98a00; /* amber: unanswered / processing */
+  --oxblood: #c2321b; /* rail red: errors, destructive */
+  /* Text on yellow is always ink. */
+  --on-signal: #141618;
+  /* "Signal" moments in small text (footnote marks, section numbers) are ink; yellow appears
+     behind them as a highlight, because yellow text on concrete is unreadable. */
+  --signal-text: #141618;
+  /* Focus ring: ink, so it stays visible on yellow buttons and on concrete alike. */
+  --focus: #141618;
+  /* Chart marks: ink for the normal series, rail red for the one that needs attention. */
+  --chart-ink: var(--ink);
+  --chart-signal: #c2321b;
+  /* Faint graph-paper lines on the landing page. */
+  --grid-line: rgba(20, 22, 24, 0.06);
+
+  --font-display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --radius: 2px;
+  --border-strong: 2px solid var(--ink);
+  --border-hair: 1px solid var(--hairline);
+  /* Hard offset shadow: a lever you pull, never a blurred glow. */
+  --shadow-key: 3px 3px 0 var(--ink);
+  /* Level-crossing stripes, used as an edge, never as a background fill. */
+  --hazard: repeating-linear-gradient(-45deg, var(--ink) 0 12px, var(--signal) 12px 24px);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --content-max: 1200px;
+  --sidebar-width: 248px;
+
+  color-scheme: light;
+}
+
+/* "Night shift" — set on <html> by lib/theme.js from the saved choice or the OS preference. */
+[data-theme='dark'] {
+  --paper: #111315;
+  --card: #1a1d20;
+  --ink: #e8e9e5;
+  --graphite: #9aa0a6;
+  --hairline: #2c3136;
+  --signal: #f5c400;
+  --moss: #4fb07e;
+  --ochre: #f0a830;
+  --oxblood: #f06a50;
+  --on-signal: #111315;
+  --signal-text: #f5c400;
+  --focus: #f5c400;
+  /* Its own dark step, validated against the dark card. */
+  --chart-signal: #e85c42;
+  --grid-line: rgba(232, 233, 229, 0.05);
+
+  color-scheme: dark;
+}

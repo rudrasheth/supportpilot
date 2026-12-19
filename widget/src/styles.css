@@ -1,0 +1,463 @@
+/*
+ * Lives inside the widget's shadow root, so nothing here leaks out and the host page's CSS can't
+ * reach in. `all: initial` also stops inherited host styles (fonts, colours, line-height).
+ * Same "Signal Box" tokens as the dashboard.
+ */
+:host {
+  all: initial;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+
+  --paper: #e4e5e1;
+  --card: #f3f3f0;
+  --ink: #141618;
+  --graphite: #5e646a;
+  --hairline: #c9cbc6;
+  --signal: #f5c400;
+  --moss: #1e7a4c;
+  --ochre: #d98a00;
+  --oxblood: #c2321b;
+  --focus: #141618;
+  --hazard: repeating-linear-gradient(-45deg, var(--ink) 0 10px, var(--accent) 10px 20px);
+
+  /* The business picks one accent from a fixed palette (signal = safety yellow, moss = green,
+     ochre = amber, ink, oxblood = red); --on-accent keeps text on it readable. */
+  --accent: var(--signal);
+  --on-accent: #141618;
+
+  --font-display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  font: 400 14px/1.5 var(--font-ui);
+  color: var(--ink);
+}
+
+:host([data-accent='moss']) {
+  --accent: var(--moss);
+  --on-accent: #ffffff;
+}
+
+:host([data-accent='ochre']) {
+  --accent: var(--ochre);
+  --on-accent: #141618;
+}
+
+:host([data-accent='ink']) {
+  --accent: var(--ink);
+  --on-accent: var(--card);
+}
+
+:host([data-accent='oxblood']) {
+  --accent: var(--oxblood);
+  --on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --paper: #111315;
+    --card: #1a1d20;
+    --ink: #e8e9e5;
+    --graphite: #9aa0a6;
+    --hairline: #2c3136;
+    --moss: #4fb07e;
+    --ochre: #f0a830;
+    --oxblood: #f06a50;
+    --focus: #f5c400;
+    --on-accent: #111315;
+  }
+
+  :host([data-accent='moss']),
+  :host([data-accent='ink']),
+  :host([data-accent='oxblood']) {
+    --on-accent: #111315;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---- Launcher: a square ink key labelled ASK, never a round chat bubble. ---- */
+
+.launcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--accent);
+  font: 500 13px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--ease),
+    box-shadow 120ms var(--ease);
+}
+
+.launcher:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s var(--ease) infinite;
+}
+
+/* ---- Panel: a ticket torn from a pad, perforations along the top. ---- */
+
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: 68px;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  height: min(580px, calc(100vh - 110px));
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+  border-radius: 2px;
+  animation: rise 180ms var(--ease);
+}
+
+.panel::before {
+  content: '';
+  flex: none;
+  height: 10px;
+  background:
+    radial-gradient(circle at 5px 0, var(--card) 4px, transparent 4.5px) 0 0 / 14px 10px repeat-x,
+    var(--ink);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.title {
+  flex: 1;
+  overflow: hidden;
+  font: 500 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.iconButton {
+  display: inline-flex;
+  padding: 4px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--graphite);
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+
+/* ---- Conversation ---- */
+
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px;
+  overflow-y: auto;
+  background: var(--paper);
+}
+
+.msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  align-self: flex-end;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bot {
+  align-self: flex-start;
+  background: var(--card);
+  border-left: 2px solid var(--ink);
+}
+
+.cursor {
+  margin-left: 1px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.cite {
+  font: 500 0.72em/0 var(--font-mono);
+}
+
+.cite a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.sources {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  white-space: normal;
+}
+
+.sources summary {
+  font: 500 10px/1.8 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  cursor: pointer;
+}
+
+.footnotes {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.footnotes li + li {
+  margin-top: 6px;
+}
+
+.footnotes li::marker {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.snippet {
+  margin: 2px 0 0;
+  padding-left: 8px;
+  border-left: 1px solid var(--hairline);
+  font-style: italic;
+  color: var(--graphite);
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font: 400 11px/1 var(--font-mono);
+  color: var(--graphite);
+}
+
+.rate [aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.notice {
+  align-self: stretch;
+  padding: 8px 12px;
+  background: var(--card);
+  border-left: 3px solid var(--oxblood);
+  font-size: 13px;
+}
+
+/* ---- Handoff form ---- */
+
+.handoff {
+  display: grid;
+  gap: 8px;
+  align-self: stretch;
+  padding: 12px;
+  background: var(--card);
+  border: 1px dashed var(--ink);
+  border-radius: 2px;
+}
+
+.handoff p {
+  margin: 0;
+  font: italic 400 15px/1.3 var(--font-display);
+}
+
+.label {
+  display: grid;
+  gap: 4px;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.input {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font: 400 14px/1.4 var(--font-ui);
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  resize: none;
+}
+
+/* ---- Composer ---- */
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.composer .input {
+  min-height: 40px;
+  max-height: 120px;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--ease),
+    box-shadow 120ms var(--ease);
+}
+
+.key:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.key:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px 10px;
+  font: 400 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.linkButton {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .panel {
+    width: calc(100vw - 24px);
+    height: calc(100vh - 90px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

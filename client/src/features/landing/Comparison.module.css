@@ -1,0 +1,57 @@
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--card);
+  border: var(--border-strong);
+  border-radius: var(--radius);
+}
+
+/* SupportPilot's side carries the lever-frame shadow; the generic one doesn't. */
+.ours {
+  box-shadow: 6px 6px 0 var(--signal), 6px 6px 0 2px var(--ink);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-hair);
+}
+
+.head h3 {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.exchange {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.exchange > * {
+  max-width: 92%;
+}
+
+/* The invented answer: a bot bubble, struck through in rail red. */
+.invented {
+  align-self: flex-start;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  border-left: 2px solid var(--graphite);
+  border-radius: var(--radius);
+  color: var(--graphite);
+  text-decoration: line-through;
+  text-decoration-color: var(--oxblood);
+  text-decoration-thickness: 2px;
+}

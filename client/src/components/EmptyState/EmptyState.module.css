@@ -1,0 +1,29 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.drawing {
+  width: 140px;
+  color: var(--graphite);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.body {
+  max-width: 42ch;
+  color: var(--graphite);
+}
+
+.action {
+  margin-top: var(--space-2);
+}

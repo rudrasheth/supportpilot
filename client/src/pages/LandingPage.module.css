@@ -1,0 +1,214 @@
+/* Faint 24px grid behind the whole landing page, like a technical drawing. */
+.page {
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Level-crossing stripes across the very top of the page. */
+.page::before {
+  content: '';
+  display: block;
+  height: 10px;
+  background: var(--hazard);
+}
+
+.header,
+.hero,
+.section,
+.figures,
+.footer {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-inline: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-5);
+  border-bottom: var(--border-strong);
+}
+
+.brand {
+  font: 800 21px/1 var(--font-display);
+  font-stretch: 120%;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav a,
+.actions a {
+  text-decoration: none;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--space-7);
+  padding-block: var(--space-8);
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.headline {
+  font-size: clamp(44px, 7vw, 92px);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+/* Safety-yellow highlight: the stencilled word on a signal post. */
+.mark {
+  padding: 0 0.12em;
+  background: var(--signal);
+  color: var(--on-signal);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.lede {
+  max-width: 48ch;
+  font-size: 18px;
+  color: var(--graphite);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* The widget panel as it appears on a customer's site: hazard edge, LINE OPEN header. */
+.panel {
+  margin: 0;
+  background: var(--card);
+  border: var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.panel::before {
+  content: '';
+  display: block;
+  height: 10px;
+  background: var(--hazard);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-hair);
+  font: 600 11px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--paper);
+}
+
+.caption {
+  padding: var(--space-2) var(--space-4);
+  border-top: var(--border-hair);
+  font: 400 11px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--graphite);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-8) 0;
+}
+
+.sectionTitle {
+  max-width: 22ch;
+  margin-bottom: var(--space-3);
+  font-size: clamp(30px, 4.5vw, 52px);
+  font-weight: 900;
+  font-stretch: 120%;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.figures {
+  padding-block: var(--space-8) 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-5);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: var(--border-strong);
+}
+
+.stepNumber {
+  justify-self: start;
+  padding: 2px 6px;
+  background: var(--signal);
+  color: var(--on-signal);
+  border-radius: var(--radius);
+  font: 700 13px/1.2 var(--font-mono);
+}
+
+.stepTitle {
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.stepBody {
+  color: var(--graphite);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-block: var(--space-5);
+  border-top: var(--border-strong);
+  font: 400 12px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+  }
+}

@@ -1,0 +1,56 @@
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-family: var(--font-mono);
+  color: var(--signal-text);
+  animation: blink 1s steps(1) infinite;
+}
+
+.liveDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  /* An ink ring keeps the yellow lamp visible on concrete. */
+  box-shadow: 0 0 0 1.5px var(--ink);
+  animation: pulse 2s var(--ease-out) infinite;
+}
+
+.loading {
+  padding: var(--space-5) 0;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.error {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  background: var(--card);
+  border: var(--border-strong);
+  border-left: 4px solid var(--oxblood);
+  border-radius: var(--radius);
+}
+
+.errorLabel {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}

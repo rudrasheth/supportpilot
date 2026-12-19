@@ -1,0 +1,47 @@
+.pill {
+  --tone: var(--graphite);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--tone);
+  border-radius: 999px;
+  font: 500 11px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.live {
+  animation: pulse 1.6s var(--ease-out) infinite;
+}
+
+.moss {
+  --tone: var(--moss);
+}
+
+.ochre {
+  --tone: var(--ochre);
+}
+
+.oxblood {
+  --tone: var(--oxblood);
+}
+
+.signal {
+  --tone: var(--signal);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
