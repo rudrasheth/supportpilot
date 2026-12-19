@@ -1,7 +1,12 @@
 import { fileURLToPath } from 'node:url';
 import { ApiError } from '../utils/ApiError.js';
 
-const BUILT_WIDGET = fileURLToPath(new URL('../../../widget/dist/widget.js', import.meta.url));
+// For Vercel deployment, use the widget.js in the server root
+// For local dev, use the built widget from widget/dist
+const BUILT_WIDGET = process.env.VERCEL 
+  ? fileURLToPath(new URL('../../widget.js', import.meta.url))
+  : fileURLToPath(new URL('../../../widget/dist/widget.js', import.meta.url));
+
 // Short, so a widget fix reaches every customer site within minutes.
 const CACHE_SECONDS = 300;
 
