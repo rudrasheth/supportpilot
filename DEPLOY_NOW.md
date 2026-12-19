@@ -13,6 +13,7 @@
 Before deploying, gather these:
 
 ### 🔑 MongoDB Atlas
+
 1. Go to: https://cloud.mongodb.com
 2. Create FREE M0 cluster
 3. Create database user
@@ -20,11 +21,14 @@ Before deploying, gather these:
 5. Create Vector Search Index (use `docs/atlas-vector-index.json`)
 
 ### 🤖 Google Gemini API
+
 1. Go to: https://aistudio.google.com/apikey
 2. Create API key (FREE tier available)
 
 ### 🔐 JWT Secret
+
 Generate secure random string:
+
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
@@ -71,6 +75,7 @@ vercel
 In Vercel dashboard → Settings → Environment Variables:
 
 ### Server Variables:
+
 ```
 NODE_ENV=production
 PORT=4000
@@ -93,6 +98,7 @@ VECTOR_INDEX_NAME=chunk_vector_index
 ```
 
 ### Client Variables:
+
 ```
 VITE_WIDGET_URL=https://your-app.vercel.app/widget.js
 ```
@@ -104,6 +110,7 @@ VITE_WIDGET_URL=https://your-app.vercel.app/widget.js
 1. Get your Vercel URL (e.g., `supportpilot.vercel.app`)
 
 2. Update these environment variables:
+
    ```
    CLIENT_ORIGIN=https://supportpilot.vercel.app
    VITE_WIDGET_URL=https://supportpilot.vercel.app/widget.js
@@ -128,19 +135,23 @@ VITE_WIDGET_URL=https://your-app.vercel.app/widget.js
 ## 🐛 Troubleshooting
 
 ### Build fails with "Module not found"
+
 - Check all dependencies are in `package.json`
 - Ensure workspaces are configured correctly
 
 ### "Cannot connect to MongoDB"
+
 - Verify MongoDB URI is correct
 - Check IP whitelist (allow all: 0.0.0.0/0)
 - Verify user credentials
 
 ### "CORS error" in browser
+
 - CLIENT_ORIGIN must exactly match your Vercel frontend URL
 - Include https:// protocol
 
 ### Widget doesn't load
+
 - Check VITE_WIDGET_URL is set correctly
 - Verify widget.js is accessible: `https://your-app.vercel.app/widget.js`
 - Add domain to bot's allowed domains
@@ -150,6 +161,7 @@ VITE_WIDGET_URL=https://your-app.vercel.app/widget.js
 ## 💰 Cost
 
 **FREE tier includes:**
+
 - Vercel: Unlimited hobby projects
 - MongoDB: 512MB free cluster
 - Gemini: 60 requests/minute free
@@ -213,7 +225,7 @@ See `DEPLOY_TO_VERCEL.md` for detailed guide
 ## 🆘 Need Help?
 
 1. Check Vercel function logs
-2. Check MongoDB Atlas metrics  
+2. Check MongoDB Atlas metrics
 3. Review browser console (F12)
 4. Test API endpoints directly
 5. Verify all environment variables are set
@@ -223,6 +235,7 @@ See `DEPLOY_TO_VERCEL.md` for detailed guide
 ## 🎯 Ready to Deploy!
 
 Run this now:
+
 ```bash
 npm install -g vercel
 vercel login

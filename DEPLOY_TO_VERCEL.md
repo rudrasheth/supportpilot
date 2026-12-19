@@ -5,6 +5,7 @@
 The commit history contains AI tool co-author attributions. If you want to clean these before deploying:
 
 ###Option 1: Create Fresh Branch (Recommended)
+
 ```bash
 # Create a clean commit without history
 git checkout --orphan clean
@@ -16,6 +17,7 @@ git push origin rud --force
 ```
 
 ### Option 2: Keep History As-Is
+
 The co-author attributions are acceptable and show transparent development process.
 
 ---
@@ -23,6 +25,7 @@ The co-author attributions are acceptable and show transparent development proce
 ## 🚀 Vercel Deployment Steps
 
 ### Prerequisites
+
 - GitHub/GitLab account with this repository
 - Vercel account (free tier works)
 - MongoDB Atlas cluster (free M0 tier)
@@ -35,6 +38,7 @@ The co-author attributions are acceptable and show transparent development proce
 You'll need these environment variables in Vercel:
 
 **Server Variables:**
+
 ```
 NODE_ENV=production
 PORT=4000
@@ -63,6 +67,7 @@ VECTOR_INDEX_NAME=chunk_vector_index
 ```
 
 **Client Variables:**
+
 ```
 # Widget URL - Will be your Vercel API URL
 VITE_WIDGET_URL=https://your-app-api.vercel.app/widget.js
@@ -139,6 +144,7 @@ vercel
    - API: `https://your-app-api.vercel.app` (or same domain with /api)
 
 2. Update Environment Variables:
+
    ```
    CLIENT_ORIGIN=https://your-app.vercel.app
    VITE_WIDGET_URL=https://your-app.vercel.app/widget.js
@@ -173,19 +179,22 @@ vercel
 ### Runtime Errors
 
 **Problem**: "Cannot connect to MongoDB"
-**Solution**: 
+**Solution**:
+
 - Check MongoDB IP whitelist
 - Verify MONGODB_URI is correct
 - Ensure network access from Vercel
 
 **Problem**: "LLM API error"
 **Solution**:
+
 - Verify GEMINI_API_KEY is set
 - Check API quota at https://aistudio.google.com
 - Try switching to `LLM_PROVIDER=mock` temporarily
 
 **Problem**: "CORS error" in browser
 **Solution**:
+
 - Verify CLIENT_ORIGIN matches your frontend URL exactly
 - Check Vercel function logs for blocked requests
 
@@ -193,6 +202,7 @@ vercel
 
 **Problem**: Widget doesn't appear on external site
 **Solution**:
+
 - Verify widget.js URL is accessible
 - Check site key is correct
 - Add domain to bot's allowed domains list
@@ -232,6 +242,7 @@ The repository includes:
 ## 💰 Cost Estimate
 
 **Free Tier:**
+
 - Vercel: Free (hobby plan)
 - MongoDB Atlas: Free (M0 cluster, 512MB)
 - Google Gemini: Free (60 requests/min)
@@ -239,6 +250,7 @@ The repository includes:
 **Total: $0/month** for small usage!
 
 **Paid Tier (if scaling):**
+
 - Vercel Pro: $20/month
 - MongoDB M10: ~$57/month (2GB RAM)
 - Gemini API: Pay-as-you-go
@@ -285,6 +297,7 @@ Before going live:
 ## 🆘 Support
 
 If deployment fails:
+
 1. Check Vercel function logs
 2. Check MongoDB Atlas metrics
 3. Review browser console errors
@@ -296,6 +309,7 @@ If deployment fails:
 ## ✅ Success!
 
 Once deployed, your SupportPilot instance will be live at:
+
 - **Dashboard**: https://your-app.vercel.app
 - **Widget**: https://your-app.vercel.app/widget.js
 - **API**: https://your-app.vercel.app/api

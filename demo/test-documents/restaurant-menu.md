@@ -1,6 +1,6 @@
 # The Gourmet Kitchen - Full Menu
 
-*Farm-to-Table Dining | Locally Sourced | Seasonal Ingredients*
+_Farm-to-Table Dining | Locally Sourced | Seasonal Ingredients_
 
 ---
 
@@ -15,15 +15,15 @@ Lightly fried calamari rings, spicy marinara, lemon aioli, arugula
 
 **Burrata & Heirloom Tomatoes** - $18
 Creamy burrata cheese, heirloom tomatoes, basil pesto, balsamic reduction, crostini
-*Vegetarian*
+_Vegetarian_
 
 **Wild Mushroom Flatbread** - $15
 Roasted wild mushrooms, caramelized onions, fontina cheese, truffle cream, arugula
-*Vegetarian*
+_Vegetarian_
 
 **Tuna Tartare** - $22
 Sushi-grade ahi tuna, avocado, cucumber, sesame-soy dressing, wonton crisps
-*Gluten-free without wontons*
+_Gluten-free without wontons_
 
 **Wings Two Ways** - $14
 Choose: Buffalo hot sauce OR Korean BBQ glaze
@@ -31,7 +31,7 @@ Served with celery, carrots, blue cheese or ranch dip
 
 **Soup of the Day** - Cup $8 | Bowl $12
 Ask your server about today's fresh creation
-*Often vegan/gluten-free - please ask*
+_Often vegan/gluten-free - please ask_
 
 ---
 
@@ -45,17 +45,17 @@ Add: Grilled chicken +$8, Grilled shrimp +$10, Salmon +$12
 
 **Harvest Salad** - $16
 Mixed greens, roasted butternut squash, candied pecans, dried cranberries, goat cheese, maple vinaigrette
-*Vegetarian, Gluten-free*
+_Vegetarian, Gluten-free_
 Add: Grilled chicken +$8
 
 **Mediterranean Quinoa Bowl** - $17
 Quinoa, cucumber, cherry tomatoes, kalamata olives, red onion, feta, chickpeas, lemon-herb dressing
-*Vegetarian, Gluten-free*
+_Vegetarian, Gluten-free_
 Add: Grilled shrimp +$10
 
 **Steak Salad** - $24
 Mixed greens, grilled 6oz sirloin, blue cheese crumbles, cherry tomatoes, red onion, balsamic vinaigrette
-*Gluten-free*
+_Gluten-free_
 
 ---
 
@@ -73,7 +73,7 @@ Add: Bacon +$3, Avocado +$3, Fried egg +$3, Sautéed mushrooms +$2
 
 **Veggie Burger** - $16
 House-made black bean & quinoa patty, avocado, sprouts, tomato, chipotle mayo, whole wheat bun
-*Vegetarian, Vegan without mayo*
+_Vegetarian, Vegan without mayo_
 
 **Grilled Chicken Sandwich** - $17
 Marinated chicken breast, Swiss cheese, bacon, lettuce, tomato, honey mustard, ciabatta
@@ -91,7 +91,7 @@ Beer-battered cod, coleslaw, tartar sauce, pickles, brioche bun
 **Fettuccine Alfredo** - $18
 House-made fettuccine, creamy parmesan sauce, garlic bread
 Add: Grilled chicken +$8, Grilled shrimp +$10
-*Vegetarian*
+_Vegetarian_
 
 **Spaghetti Bolognese** - $22
 Traditional meat sauce, parmesan, fresh basil, garlic bread
@@ -102,7 +102,7 @@ Handmade lobster-filled ravioli, tomato cream sauce, asparagus, cherry tomatoes
 **Pesto Linguine** - $20
 Fresh linguine, basil pesto, sun-dried tomatoes, pine nuts, parmesan
 Add: Grilled chicken +$8
-*Vegetarian*
+_Vegetarian_
 
 **Shrimp Scampi** - $28
 Jumbo shrimp, garlic white wine sauce, lemon, angel hair pasta, crushed red pepper
@@ -113,11 +113,11 @@ Jumbo shrimp, garlic white wine sauce, lemon, angel hair pasta, crushed red pepp
 
 **Grilled Salmon** - $32
 8oz Atlantic salmon, lemon-dill butter, seasonal vegetables, choice of: rice pilaf, mashed potatoes, or quinoa
-*Gluten-free*
+_Gluten-free_
 
 **Pan-Seared Sea Bass** - $38
 Mediterranean sea bass, roasted tomatoes, olives, capers, white wine sauce, roasted potatoes
-*Gluten-free*
+_Gluten-free_
 
 **Fish & Chips** - $24
 Beer-battered cod, hand-cut fries, coleslaw, tartar sauce, malt vinegar

@@ -18,6 +18,7 @@ As of December 2024, we have 47 full-time employees and 12 contractors working a
 
 **How much does your product cost?**
 We offer three pricing tiers:
+
 - Free Plan: $0/month for up to 5 users
 - Professional Plan: $29/user/month (billed annually) or $35/month (billed monthly)
 - Enterprise Plan: Custom pricing starting at $5,000/year with dedicated support
@@ -38,6 +39,7 @@ Our support team is available Monday to Friday, 9 AM to 6 PM EST. Enterprise cus
 
 **How do I contact support?**
 You can reach us via:
+
 - In-app chat (fastest response)
 - Email: support@techventure.io
 - Phone: +1-800-TECH-VEN (Enterprise customers only)
@@ -63,6 +65,7 @@ Data is stored in AWS data centers. By default, US customers' data is stored in 
 
 **What integrations do you support?**
 We integrate with:
+
 - Slack, Microsoft Teams, Discord
 - Google Workspace, Microsoft 365
 - Zoom, Google Meet, Microsoft Teams
@@ -89,6 +92,7 @@ Monthly subscriptions can be cancelled anytime without refund. Annual plans are 
 
 **Do you offer discounts?**
 Yes! We offer:
+
 - 20% discount for annual billing
 - 50% discount for non-profits and educational institutions
 - Special pricing for startups (Y Combinator, Techstars, etc.)

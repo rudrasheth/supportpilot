@@ -9,6 +9,7 @@
 ## ⚠️ CRITICAL: Add Environment Variables to Backend
 
 ### Go to Vercel Dashboard:
+
 1. Visit: https://vercel.com/rudrasheth2201-8352s-projects/supportpilot-api/settings/environment-variables
 
 2. Add these environment variables (one by one):
@@ -44,6 +45,7 @@ VECTOR_INDEX_NAME=chunk_vector_index
 **IMPORTANT:** You need to create the Vector Search Index in MongoDB Atlas!
 
 ### Steps:
+
 1. Go to: https://cloud.mongodb.com
 2. Select your cluster (cluster0)
 3. Go to "Atlas Search" tab

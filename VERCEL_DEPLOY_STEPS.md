@@ -3,6 +3,7 @@
 ## 🎯 Deployment Strategy
 
 SupportPilot needs TWO separate Vercel deployments:
+
 1. **Frontend** (client) - React dashboard
 2. **Backend** (server) - Express API
 
@@ -34,16 +35,19 @@ SupportPilot needs TWO separate Vercel deployments:
 ## 🚀 STEP 1: Deploy Backend (API) First
 
 ### 1.1 Navigate to server folder:
+
 ```bash
 cd server
 ```
 
 ### 1.2 Deploy to Vercel:
+
 ```bash
 vercel
 ```
 
 ### 1.3 Answer the prompts:
+
 ```
 ? Set up and deploy? Y
 ? Which scope? (select your account)
@@ -56,6 +60,7 @@ vercel
 ### 1.4 Add Environment Variables:
 
 After deployment, go to Vercel dashboard:
+
 - Project: supportpilot-api
 - Settings → Environment Variables
 - Add these:
@@ -83,11 +88,13 @@ VECTOR_INDEX_NAME=chunk_vector_index
 ```
 
 ### 1.5 Redeploy to apply environment variables:
+
 ```bash
 vercel --prod
 ```
 
 ### 1.6 Note your API URL:
+
 ```
 Example: https://supportpilot-api.vercel.app
 ```
@@ -97,6 +104,7 @@ Example: https://supportpilot-api.vercel.app
 ## 🎨 STEP 2: Deploy Frontend (Dashboard)
 
 ### 2.1 Go back to root directory:
+
 ```bash
 cd ..
 ```
@@ -119,11 +127,13 @@ export default defineConfig({
 Actually, DON'T change vite.config.js. Instead, we'll use environment variables.
 
 ### 2.3 Deploy frontend:
+
 ```bash
 vercel
 ```
 
 ### 2.4 Answer the prompts:
+
 ```
 ? Set up and deploy? Y
 ? Which scope? (select your account)
@@ -136,6 +146,7 @@ vercel
 ### 2.5 Add Frontend Environment Variables:
 
 Vercel dashboard:
+
 - Project: supportpilot
 - Settings → Environment Variables
 - Add:
@@ -146,6 +157,7 @@ VITE_WIDGET_URL=https://supportpilot-api.vercel.app/widget.js
 ```
 
 ### 2.6 Note your Frontend URL:
+
 ```
 Example: https://supportpilot.vercel.app
 ```
@@ -162,6 +174,7 @@ CLIENT_ORIGIN=https://supportpilot.vercel.app
 ```
 
 Then redeploy backend:
+
 ```bash
 cd server
 vercel --prod
@@ -183,21 +196,25 @@ vercel --prod
 ## 🐛 Troubleshooting
 
 ### "CORS Error"
+
 - Make sure CLIENT_ORIGIN in backend matches your frontend URL EXACTLY
 - Include https:// protocol
 - No trailing slash
 
 ### "Cannot connect to database"
+
 - Check MongoDB IP whitelist (allow 0.0.0.0/0 for Vercel)
 - Verify MONGODB_URI is correct
 - Check user credentials
 
 ### "API calls fail"
+
 - Verify backend is deployed and running
 - Check VITE_API_URL in frontend matches backend URL
 - Look at Vercel function logs
 
 ### "Build fails"
+
 - Check all dependencies in package.json
 - Try: `npm install --legacy-peer-deps`
 - Check Node version (should be 20+)
@@ -217,6 +234,7 @@ After successful deployment:
 ## 💰 Cost
 
 **FREE tier:**
+
 - Vercel: 2 projects (frontend + backend) ✅
 - MongoDB: M0 cluster ✅
 - Gemini: 60 req/min ✅
