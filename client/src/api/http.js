@@ -35,6 +35,10 @@ const NETWORK_ERROR = new ApiError(0, 'NETWORK', "Can't reach the server. Check 
 // Use VITE_API_URL for production, fallback to relative path for development proxy
 const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
+// Debug: log the API URL being used
+console.log('[SupportPilot] API_BASE_URL:', API_BASE_URL || '(using relative paths)');
+console.log('[SupportPilot] VITE_API_URL env:', import.meta.env.VITE_API_URL);
+
 /** fetch for /api, with the session cookie, JSON in/out and ApiError on failure. */
 export async function request(path, { method = 'GET', body, signal } = {}) {
   const isForm = body instanceof FormData;
