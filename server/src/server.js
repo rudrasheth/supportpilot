@@ -4,6 +4,16 @@ import { createApp } from './app.js';
 import { connectDb, disconnectDb } from './config/db.js';
 import { logger } from './utils/logger.js';
 
+// For Vercel serverless deployment
+let app;
+export default async function handler(req, res) {
+  if (!app) {
+    await connectDb(env.MONGODB_URI);
+    app = createApp();
+  }
+  return app(req, res);
+}
+
 // Long-lived streaming (SSE) connections can keep server.close() waiting indefinitely.
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
