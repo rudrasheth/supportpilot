@@ -7,13 +7,12 @@ export const SESSION_COOKIE = isProduction ? '__Host-sp_session' : 'sp_session';
 
 // httpOnly: page scripts (and any XSS) can't read the token.
 // For cross-domain cookies (frontend and backend on different domains),
-// we MUST use sameSite='none' with secure=true on HTTPS.
-// Use 'lax' only for local development on http://localhost
-const IS_SECURE = process.env.NODE_ENV === 'production' || isProduction;
+// we MUST use sameSite='none' with secure=true.
+// Hardcoded to 'none' for Vercel deployment where domains are different.
 const cookieOptions = { 
   httpOnly: true, 
-  sameSite: IS_SECURE ? 'none' : 'lax', 
-  secure: IS_SECURE, 
+  sameSite: 'none',  // Required for cross-domain (different Vercel deployments)
+  secure: true,      // Required when sameSite='none'
   path: '/' 
 };
 
