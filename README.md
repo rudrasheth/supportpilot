@@ -25,6 +25,64 @@ guessing.
 - **Widget** — vanilla JS, ~17 KB, rendered in a Shadow DOM so the host page's CSS can't break it
   (and it can't break the host page). It only works on the domains you allow.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Browser["Bot owner"]
+    D["Dashboard<br/>React · Vite"]
+  end
+  subgraph Site["Any customer website"]
+    W["widget.js<br/>Shadow DOM"]
+  end
+
+  subgraph API["Express API · Node 20"]
+    direction TB
+    DA["Dashboard API<br/>/api/auth · /api/bots<br/>cookie session · CSRF check"]
+    WA["Widget API<br/>/api/widget<br/>site key + allowed domains"]
+    subgraph Services
+      direction LR
+      ING["Ingestion<br/>extract → chunk → embed"]
+      RET["Retrieval<br/>vector search"]
+      CHAT["Answering<br/>threshold → LLM → SSE"]
+      INBOX["Inbox · Analytics"]
+    end
+    DA --> ING & CHAT & INBOX
+    WA --> CHAT
+    CHAT --> RET
+  end
+
+  DB[("MongoDB Atlas<br/>documents · chunks + vectors<br/>conversations · inbox")]
+  LLM["Gemini<br/>embeddings + chat<br/>(or mock provider)"]
+
+  D -- "JSON / SSE" --> DA
+  W -- "JSON / SSE" --> WA
+  ING --> DB
+  RET --> DB
+  INBOX --> DB
+  ING -- embed --> LLM
+  CHAT -- "embed + stream" --> LLM
+```
+
+How a visitor's question is answered:
+
+```mermaid
+flowchart LR
+  Q["Visitor asks<br/>in the widget"] --> O{"Site allowed<br/>for this bot?"}
+  O -- no --> X["403"]
+  O -- yes --> E["Embed the question"]
+  E --> S["Find the 5 closest<br/>chunks of this bot"]
+  S --> T{"Best score ≥<br/>confidence threshold?"}
+  T -- yes --> G["LLM answers from those<br/>chunks only, streamed<br/>with [1] citations"]
+  T -- no --> F["Fallback: 'not sure'<br/>+ offer a human"]
+  F --> U["Logged in Unanswered"]
+  U -- "Add as FAQ" --> K["New knowledge document"]
+  G --> R["Visitor rates 👍 / 👎"]
+```
+
+More diagrams (document processing, the full request sequence, the data model) and the security
+model are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Quick start
 
 Requirements: Node 20+ (see `.nvmrc`) and a MongoDB Atlas cluster (the free M0 tier is enough).
