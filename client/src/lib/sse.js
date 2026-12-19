@@ -40,9 +40,12 @@ export function createSseParser() {
  * arrive as normal JSON and are thrown as ApiError.
  */
 export async function streamEvents(path, { body, signal, onEvent }) {
-  const response = await fetch(`/api${path}`, {
+  // Use VITE_API_URL for production, fallback to relative path for development proxy
+  const API_BASE_URL = import.meta.env.VITE_API_URL || '';
+  
+  const response = await fetch(`${API_BASE_URL}/api${path}`, {
     method: 'POST',
-    credentials: 'same-origin',
+    credentials: API_BASE_URL ? 'include' : 'same-origin',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     signal,
