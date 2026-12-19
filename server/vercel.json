@@ -1,7 +1,6 @@
 {
   "version": 2,
   "name": "supportpilot-api",
-  "buildCommand": "cd ../widget && npm install && npm run build && cd ../server",
   "builds": [
     {
       "src": "src/server.js",
@@ -13,6 +12,5 @@
       "src": "/(.*)",
       "dest": "/src/server.js"
     }
-  ],
-  "installCommand": "npm install && cd ../widget && npm install && npm run build && cd ../server"
+  ]
 }
