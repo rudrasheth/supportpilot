@@ -4,6 +4,7 @@ import { ToastProvider } from './components/index.js';
 import { RequireAuth } from './features/auth/RequireAuth.jsx';
 import { AppLayout } from './features/layout/AppLayout.jsx';
 import { BotLayout } from './features/layout/BotLayout.jsx';
+import { AccountPage } from './pages/AccountPage.jsx';
 import { BotsPage } from './pages/BotsPage.jsx';
 import { ConversationsPage } from './pages/ConversationsPage.jsx';
 import { HandoffsPage } from './pages/HandoffsPage.jsx';
@@ -51,6 +52,7 @@ export function App() {
               }
             >
               <Route path="/bots" element={<BotsPage />} />
+              <Route path="/account" element={<AccountPage />} />
               <Route path="/bots/:botId" element={<BotLayout />}>
                 <Route index element={<OverviewPage />} />
                 <Route path="knowledge" element={<KnowledgePage />} />

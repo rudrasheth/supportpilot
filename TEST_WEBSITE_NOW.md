@@ -1,6 +1,7 @@
 # 🧪 Test SupportPilot Website - Complete Guide
 
 ## 🌐 URLs
+
 - **Dashboard:** http://localhost:5173
 - **API Server:** http://localhost:4000
 - **Demo Site:** http://localhost:5500 (run `npm run demo` first)
@@ -12,11 +13,13 @@
 ## 📋 COMPLETE TESTING CHECKLIST
 
 ### 1️⃣ **Landing Page** (/)
+
 http://localhost:5173
 
 **What to Check:**
+
 - [ ] Page loads with "SupportPilot" branding
-- [ ] Headline: "Your FAQ, *on call* at 3 a.m."
+- [ ] Headline: "Your FAQ, _on call_ at 3 a.m."
 - [ ] Example conversation shown with citations
 - [ ] "Sign up" and "Log in" buttons visible (top-right)
 - [ ] Theme toggle works (Day desk ↔ Night shift)
@@ -25,6 +28,7 @@ http://localhost:5173
 - [ ] Navigation smooth
 
 **Test Actions:**
+
 - Click theme toggle → colors change
 - Click "Sign up" → goes to signup page
 - Scroll down → see "How it works" section
@@ -32,9 +36,11 @@ http://localhost:5173
 ---
 
 ### 2️⃣ **Sign Up Page** (/signup)
+
 http://localhost:5173/signup
 
 **What to Check:**
+
 - [ ] Form has: Name, Email, Password fields
 - [ ] "New operator" section label
 - [ ] Submit button with shadow effect (3px 3px ink)
@@ -42,6 +48,7 @@ http://localhost:5173/signup
 - [ ] Link to "Log in" if already have account
 
 **Test Actions:**
+
 1. Leave fields empty → click "Start" → see validation errors
 2. Enter invalid email → see "Enter a valid email"
 3. Enter short password → see "At least 6 characters"
@@ -52,6 +59,7 @@ http://localhost:5173/signup
 5. Submit → should redirect to `/bots`
 
 **Expected After Signup:**
+
 - Automatically logged in
 - Redirected to empty bots page
 - Cookie set (check DevTools → Application → Cookies)
@@ -59,14 +67,17 @@ http://localhost:5173/signup
 ---
 
 ### 3️⃣ **Bots List Page** (/bots)
+
 http://localhost:5173/bots
 
 **First Visit (No Bots):**
+
 - [ ] Empty state shown
 - [ ] "No bots on the switchboard yet." message
 - [ ] "Create your first bot" button
 
 **Test Actions:**
+
 1. Click "Create your first bot" → opens create bot form
 2. Fill in:
    - **Bot name:** "My Test Bot"
@@ -76,6 +87,7 @@ http://localhost:5173/bots
 4. Should redirect to bot overview page
 
 **After Creating Bot:**
+
 - [ ] Bot card shown with name
 - [ ] Accent color dot visible
 - [ ] "No documents yet" or "No conversations yet"
@@ -84,9 +96,11 @@ http://localhost:5173/bots
 ---
 
 ### 4️⃣ **Bot Overview Page** (/bots/:botId)
+
 http://localhost:5173/bots/[your-bot-id]
 
 **Navigation Sidebar (Left):**
+
 - [ ] Bot name at top with live dot
 - [ ] 8 sections listed:
   1. Overview
@@ -101,6 +115,7 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] Mobile: hamburger menu works
 
 **Overview Tab Content:**
+
 - [ ] Section label: "01 — OVERVIEW"
 - [ ] Bot name as title
 - [ ] Stat strip with 4 numbers:
@@ -115,11 +130,13 @@ http://localhost:5173/bots/[your-bot-id]
   - "Most-asked gaps" (empty)
 
 **❌ KNOWN MISSING:**
+
 - No charts/graphs (Phase 7 incomplete)
 - Should have trend lines, time-series charts
 - Currently only shows static numbers
 
 **Test Actions:**
+
 - Click "Add knowledge" → goes to Knowledge tab
 
 ---
@@ -127,6 +144,7 @@ http://localhost:5173/bots/[your-bot-id]
 ### 5️⃣ **Knowledge Tab** (/bots/:botId/knowledge)
 
 **Initial State:**
+
 - [ ] Section label: "02 — KNOWLEDGE"
 - [ ] Upload dropzone visible
 - [ ] "Drop a file here, or choose one"
@@ -135,11 +153,13 @@ http://localhost:5173/bots/[your-bot-id]
 **Test Actions - Upload Documents:**
 
 **Option A: Drag & Drop**
+
 1. Open `demo/knowledge/faq.md` in file explorer
 2. Drag to dropzone
 3. Should upload and show in list
 
 **Option B: Click to Browse**
+
 1. Click dropzone
 2. File picker opens
 3. Navigate to `demo/knowledge/`
@@ -147,11 +167,13 @@ http://localhost:5173/bots/[your-bot-id]
 5. Should upload
 
 **Upload All 3 Demo Files:**
+
 - `demo/knowledge/faq.md` (Café FAQ)
 - `demo/knowledge/menu.md` (Menu with prices)
 - `demo/knowledge/policies.txt` (Policies)
 
 **What to Check During Upload:**
+
 - [ ] "Uploading..." status appears
 - [ ] File appears in list with:
   - Document title (filename)
@@ -162,18 +184,21 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] If failed: shows "failed" (red dot) with error
 
 **After All 3 Ready:**
+
 - [ ] 3 documents listed
 - [ ] All show "ready" status
 - [ ] Chunk counts visible (~6-10 chunks each)
 - [ ] Delete button on hover (trash icon)
 
 **Test Delete:**
+
 1. Hover over a document
 2. Click trash icon
 3. Confirm deletion
 4. Document removed from list
 
 **❌ KNOWN MISSING:**
+
 - Can't view document content
 - Can't see individual chunks
 - No document detail page
@@ -185,6 +210,7 @@ http://localhost:5173/bots/[your-bot-id]
 ### 6️⃣ **Playground Tab** (/bots/:botId/playground)
 
 **Initial View:**
+
 - [ ] Section label: "03 — PLAYGROUND"
 - [ ] Chat interface visible
 - [ ] Empty message log
@@ -238,6 +264,7 @@ http://localhost:5173/bots/[your-bot-id]
    - No citations
 
 **What to Check During Chat:**
+
 - [ ] Type message → press Enter or click Send
 - [ ] Bot response streams word-by-word (not all at once)
 - [ ] Typing cursor "▍" visible while streaming
@@ -253,6 +280,7 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] Previous messages stay visible
 
 **❌ KNOWN MISSING:**
+
 - Can't delete conversation
 - Can't clear chat
 - No "Start new conversation" button
@@ -262,6 +290,7 @@ http://localhost:5173/bots/[your-bot-id]
 ### 7️⃣ **Conversations Tab** (/bots/:botId/conversations)
 
 **After Playground Testing:**
+
 - [ ] Section label: "04 — CONVERSATIONS"
 - [ ] Table with conversations listed
 - [ ] Each row shows:
@@ -272,6 +301,7 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] Click row → opens full transcript
 
 **Conversation Transcript Page:**
+
 - [ ] "← All conversations" back link
 - [ ] Full conversation replay
 - [ ] User messages (ink background)
@@ -281,6 +311,7 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] No editing (read-only)
 
 **❌ KNOWN MISSING:**
+
 - Can't delete conversations
 - Can't search conversations
 - Can't filter by date/origin
@@ -292,11 +323,13 @@ http://localhost:5173/bots/[your-bot-id]
 ### 8️⃣ **Unanswered Tab** (/bots/:botId/unanswered)
 
 **Initial State:**
+
 - [ ] Section label: "05 — UNANSWERED"
 - [ ] Empty if no failed questions yet
 - [ ] Or lists questions bot couldn't answer
 
 **After Asking "Do you sell bicycles?" in Playground:**
+
 - [ ] Question appears in list
 - [ ] Shows:
   - Question text
@@ -308,6 +341,7 @@ http://localhost:5173/bots/[your-bot-id]
   - "Add as FAQ" button (⚠️ MAY NOT WORK)
 
 **Test Actions:**
+
 1. Ask same question again in Playground
 2. Come back to Unanswered
 3. Occurrences should increment (×2, ×3, etc.)
@@ -315,6 +349,7 @@ http://localhost:5173/bots/[your-bot-id]
 5. Question removed from list (or status changes)
 
 **❌ KNOWN MISSING:**
+
 - "Add as FAQ" button doesn't create document
 - Can't bulk resolve
 - Can't export unanswered questions
@@ -325,6 +360,7 @@ http://localhost:5173/bots/[your-bot-id]
 ### 9️⃣ **Handoffs Tab** (/bots/:botId/handoffs)
 
 **Initial State:**
+
 - [ ] Section label: "06 — HANDOFFS"
 - [ ] Empty state if no handoff requests
 - [ ] Two sections:
@@ -332,12 +368,14 @@ http://localhost:5173/bots/[your-bot-id]
   2. Ratings (feedback)
 
 **To Create Handoff Request:**
+
 1. Go to Playground
 2. Ask: "Do you cater weddings?" (not in docs)
 3. Bot should offer human contact
 4. Would need widget to actually submit (Playground doesn't have form)
 
 **If Handoffs Exist:**
+
 - [ ] Listed with:
   - Visitor email
   - Original question
@@ -348,11 +386,13 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] Can view full conversation context
 
 **Ratings Section:**
+
 - [ ] Shows thumbs up/down counts
 - [ ] Individual feedback items listed
 - [ ] Links to original conversation
 
 **❌ KNOWN MISSING:**
+
 - Can't respond from dashboard
 - No email integration
 - Can't assign to team member
@@ -363,19 +403,18 @@ http://localhost:5173/bots/[your-bot-id]
 ### 🔟 **Install Tab** (/bots/:botId/install)
 
 **What to Check:**
+
 - [ ] Section label: "07 — INSTALL"
 - [ ] Installation code snippet shown:
   ```html
-  <script 
-    src="http://localhost:4000/widget.js" 
-    data-site-key="YOUR_SITE_KEY_HERE"
-  ></script>
+  <script src="http://localhost:4000/widget.js" data-site-key="YOUR_SITE_KEY_HERE"></script>
   ```
 - [ ] Site key is YOUR actual bot's key
 - [ ] "Copy code" button works
 - [ ] Click → shows "Copied" feedback
 
 **Allowed Domains Section:**
+
 - [ ] Form to add domains
 - [ ] Input field: "example.com"
 - [ ] Add button
@@ -384,10 +423,12 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] Can delete domain
 
 **Test Actions:**
+
 1. Copy the installation code
 2. Keep for widget testing later
 
 **What This Does:**
+
 - Allowed domains = whitelist for CORS
 - Widget only works on these domains
 - `localhost` always allowed in development
@@ -397,6 +438,7 @@ http://localhost:5173/bots/[your-bot-id]
 ### 1️⃣1️⃣ **Settings Tab** (/bots/:botId/settings)
 
 **What to Check:**
+
 - [ ] Section label: "08 — SETTINGS"
 - [ ] Form with current bot settings:
   - Bot name (editable)
@@ -406,6 +448,7 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] "Delete this bot" danger button (bottom)
 
 **Test Actions:**
+
 1. Change bot name: "Updated Bot Name"
 2. Change greeting: "Hello! Welcome to our support."
 3. Pick different accent color
@@ -415,6 +458,7 @@ http://localhost:5173/bots/[your-bot-id]
 7. Go back to Settings → changes persisted
 
 **Delete Bot:**
+
 1. Scroll to bottom
 2. "Delete this bot" button (oxblood color)
 3. Click → asks confirmation
@@ -423,6 +467,7 @@ http://localhost:5173/bots/[your-bot-id]
 6. Bot removed from list
 
 **❌ KNOWN MISSING:**
+
 - Can't adjust confidence threshold
 - No advanced settings (max tokens, temperature)
 - Can't customize citation format
@@ -434,6 +479,7 @@ http://localhost:5173/bots/[your-bot-id]
 ### 1️⃣2️⃣ **Widget on Demo Site**
 
 **Setup:**
+
 1. Stop testing in dashboard
 2. Open `demo/index.html` in editor
 3. Find this line (near bottom):
@@ -446,12 +492,14 @@ http://localhost:5173/bots/[your-bot-id]
 7. Open: http://localhost:5500
 
 **What to Check:**
+
 - [ ] Page loads (fake café website)
 - [ ] Bottom-right corner: square "ASK" button (ink color)
 - [ ] Small signal dot on button
 - [ ] NOT a generic round chat bubble!
 
 **Test Widget:**
+
 1. Click "ASK" button
 2. Widget panel opens (modal overlay)
 3. Header shows:
@@ -464,6 +512,7 @@ http://localhost:5173/bots/[your-bot-id]
 7. Send button
 
 **Test Conversation:**
+
 1. Type: "What time do you open?"
 2. Send message
 3. Response streams in real-time
@@ -473,6 +522,7 @@ http://localhost:5173/bots/[your-bot-id]
 7. Bot messages: card bg, ink text, 2px left border
 
 **Test Feedback:**
+
 1. Hover over bot answer
 2. Thumbs up/down buttons appear
 3. Click 👍
@@ -481,6 +531,7 @@ http://localhost:5173/bots/[your-bot-id]
 6. Should see feedback recorded
 
 **Test Handoff:**
+
 1. Ask: "Do you cater weddings?"
 2. Bot says unsure
 3. Offers contact form
@@ -491,6 +542,7 @@ http://localhost:5173/bots/[your-bot-id]
 8. Should see request listed
 
 **Test Widget Behavior:**
+
 - [ ] Click X or outside → widget closes
 - [ ] Click ASK again → reopens
 - [ ] Conversation persists (not lost on close)
@@ -499,6 +551,7 @@ http://localhost:5173/bots/[your-bot-id]
 - [ ] Tab navigation works (keyboard accessible)
 
 **❌ KNOWN MISSING:**
+
 - Can't customize widget position
 - Can't change button text from "ASK"
 - No widget size options
@@ -574,6 +627,7 @@ http://localhost:5173/bots/[your-bot-id]
 ## 🎯 **Testing Priority:**
 
 ### **MUST TEST (Core Functionality):**
+
 1. ✅ Sign up / Log in
 2. ✅ Create bot
 3. ✅ Upload documents
@@ -583,6 +637,7 @@ http://localhost:5173/bots/[your-bot-id]
 7. ✅ Test widget on demo site
 
 ### **SHOULD TEST (Important Features):**
+
 8. ✅ Fallback responses (bad questions)
 9. ✅ Unanswered tracking
 10. ✅ Feedback (thumbs up/down)
@@ -591,6 +646,7 @@ http://localhost:5173/bots/[your-bot-id]
 13. ✅ Settings updates
 
 ### **NICE TO TEST (Polish):**
+
 14. ✅ Theme toggle
 15. ✅ Delete document
 16. ✅ Delete bot
@@ -613,6 +669,7 @@ http://localhost:5173/bots/[your-bot-id]
 ## 🎓 **Quick Test (5 Minutes):**
 
 **Speed Run:**
+
 1. http://localhost:5173 → Sign up
 2. Create bot: "Quick Test"
 3. Upload `demo/knowledge/faq.md`

@@ -16,6 +16,9 @@ export const authApi = {
   signup: async (body) => (await http.post('/auth/signup', body)).user,
   login: async (body) => (await http.post('/auth/login', body)).user,
   logout: () => http.post('/auth/logout'),
+  updateProfile: async (body) => (await http.patch('/auth/me', body)).user,
+  changePassword: async (body) => (await http.post('/auth/password', body)).user,
+  deleteAccount: (body) => http.delete('/auth/me', body),
 };
 
 export const botsApi = {

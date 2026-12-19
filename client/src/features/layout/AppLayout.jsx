@@ -102,6 +102,12 @@ export function AppLayout() {
 
         <div className={styles.footer}>
           <p className={styles.user}>{user?.email}</p>
+          <NavLink
+            to="/account"
+            className={({ isActive }) => cx(styles.sectionLink, isActive && styles.active)}
+          >
+            Account
+          </NavLink>
           <ThemeToggle />
           <Button variant="ghost" size="sm" onClick={() => logout.mutate()}>
             Log out

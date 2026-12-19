@@ -1,6 +1,9 @@
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
+import { Bot } from '../../src/models/Bot.js';
+import { Chunk } from '../../src/models/Chunk.js';
+import { Document } from '../../src/models/Document.js';
 import { User } from '../../src/models/User.js';
 import { signSession } from '../../src/services/token.service.js';
 import { signUpAgent } from '../helpers/auth.js';
@@ -157,6 +160,75 @@ describe('session revocation', () => {
     const res = await request(app).get('/api/auth/me').set('Cookie', stolenCookie);
 
     expect(res.status).toBe(401);
+  });
+});
+
+describe('account', () => {
+  it('PATCH /me renames the user', async () => {
+    const { agent } = await signUpAgent(app);
+    const res = await agent.patch('/api/auth/me').send({ name: '  Asha K  ' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.name).toBe('Asha K');
+    expect((await agent.get('/api/auth/me')).body.user.name).toBe('Asha K');
+  });
+
+  it('changing the password keeps this session, revokes others and switches the login', async () => {
+    const { agent, credentials } = await signUpAgent(app, { email: 'asha@cafe.com' });
+    const other = request.agent(app);
+    await other
+      .post('/api/auth/login')
+      .send({ email: 'asha@cafe.com', password: credentials.password });
+
+    const res = await agent
+      .post('/api/auth/password')
+      .send({ currentPassword: credentials.password, newPassword: 'new-horse-battery' });
+
+    expect(res.status).toBe(200);
+    expectNoPasswordHash(res.body);
+    expect((await agent.get('/api/auth/me')).status).toBe(200);
+    expect((await other.get('/api/auth/me')).status).toBe(401);
+
+    const login = (password) =>
+      request(app).post('/api/auth/login').send({ email: 'asha@cafe.com', password });
+    expect((await login(credentials.password)).status).toBe(401);
+    expect((await login('new-horse-battery')).status).toBe(200);
+  });
+
+  it('rejects a wrong current password as a field error, without ending the session', async () => {
+    const { agent } = await signUpAgent(app);
+    const res = await agent
+      .post('/api/auth/password')
+      .send({ currentPassword: 'not-my-password', newPassword: 'new-horse-battery' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.details).toEqual([{ path: 'currentPassword', message: 'is incorrect' }]);
+    expect((await agent.get('/api/auth/me')).status).toBe(200);
+  });
+
+  it('DELETE /me needs the password, then removes the user and everything they own', async () => {
+    const { agent, credentials } = await signUpAgent(app);
+    const bot = (await agent.post('/api/bots').send({ name: 'Chai Bot' })).body.bot;
+    const paste = await agent
+      .post(`/api/bots/${bot.id}/documents/text`)
+      .send({ title: 'Hours', text: 'We open at 8am and close at 10pm every day. '.repeat(10) });
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      const document = await Document.findById(paste.body.document.id);
+      if (document?.status !== 'processing') break;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+
+    const wrong = await agent.delete('/api/auth/me').send({ password: 'not-my-password' });
+    expect(wrong.status).toBe(400);
+    expect(await User.countDocuments()).toBe(1);
+
+    const res = await agent.delete('/api/auth/me').send({ password: credentials.password });
+    expect(res.status).toBe(204);
+    expect(sessionCookie(res)).toMatch(/Expires=Thu, 01 Jan 1970/);
+    expect(await User.countDocuments()).toBe(0);
+    expect(await Bot.countDocuments()).toBe(0);
+    expect(await Document.countDocuments()).toBe(0);
+    expect(await Chunk.countDocuments()).toBe(0);
   });
 });
 

@@ -27,3 +27,22 @@ export const logout = asyncHandler(async (req, res) => {
 export function me(req, res) {
   res.json({ user: req.user });
 }
+
+export const updateMe = asyncHandler(async (req, res) => {
+  const user = await authService.updateProfile(req.user._id, req.validated.body);
+  res.json({ user });
+});
+
+// Every other session is revoked by the password change; this device gets a fresh cookie so it
+// stays signed in.
+export const changePassword = asyncHandler(async (req, res) => {
+  const user = await authService.changePassword(req.user._id, req.validated.body);
+  setSessionCookie(res, signSession(user));
+  res.json({ user });
+});
+
+export const deleteMe = asyncHandler(async (req, res) => {
+  await authService.deleteAccount(req.user._id, req.validated.body);
+  clearSessionCookie(res);
+  res.status(204).end();
+});

@@ -16,13 +16,25 @@ function passwordSchema(minLength, minMessage) {
     });
 }
 
+const nameSchema = z.string().trim().min(1, 'is required').max(80, 'must be at most 80 characters');
+const newPasswordSchema = passwordSchema(8, 'must be at least 8 characters');
+
 export const signupSchema = z.object({
-  name: z.string().trim().min(1, 'is required').max(80, 'must be at most 80 characters'),
+  name: nameSchema,
   email: emailSchema,
-  password: passwordSchema(8, 'must be at least 8 characters'),
+  password: newPasswordSchema,
 });
 
 export const loginSchema = z.object({
   email: emailSchema,
   password: passwordSchema(1, 'is required'),
 });
+
+export const updateProfileSchema = z.object({ name: nameSchema });
+
+export const changePasswordSchema = z.object({
+  currentPassword: passwordSchema(1, 'is required'),
+  newPassword: newPasswordSchema,
+});
+
+export const deleteAccountSchema = z.object({ password: passwordSchema(1, 'is required') });

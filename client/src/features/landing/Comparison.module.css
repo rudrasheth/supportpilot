@@ -16,7 +16,9 @@
 
 /* SupportPilot's side carries the lever-frame shadow; the generic one doesn't. */
 .ours {
-  box-shadow: 6px 6px 0 var(--signal), 6px 6px 0 2px var(--ink);
+  box-shadow:
+    6px 6px 0 var(--signal),
+    6px 6px 0 2px var(--ink);
 }
 
 .head {

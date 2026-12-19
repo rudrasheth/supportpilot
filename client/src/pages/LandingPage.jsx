@@ -69,9 +69,8 @@ export function LandingPage() {
               Your FAQ, <mark className={styles.mark}>on call</mark> at 3&nbsp;a.m.
             </h1>
             <p className={styles.lede}>
-              SupportPilot answers your customers only from your own documents, shows the source
-              for every answer, and says &ldquo;I don&apos;t know&rdquo; instead of making things
-              up.
+              SupportPilot answers your customers only from your own documents, shows the source for
+              every answer, and says &ldquo;I don&apos;t know&rdquo; instead of making things up.
             </p>
             <div className={styles.actions}>
               <Link to="/signup" className={buttonClassName()}>
