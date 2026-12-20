@@ -10,6 +10,7 @@ const conversationKey = (siteKey) => `sp_conversation_${siteKey}`;
 export function readScriptConfig(script) {
   const siteKey = script?.dataset.siteKey?.trim() ?? '';
   const apiBase = script?.dataset.api ?? (script?.src ? new URL(script.src).origin : '');
+  console.log('[SupportPilot Widget] API Base:', apiBase);
   return { siteKey, apiBase: apiBase.replace(/\/$/, '') };
 }
 
