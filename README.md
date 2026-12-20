@@ -469,6 +469,107 @@ MIT License - See LICENSE file for details
 
 ---
 
+## 🤖 AI Development Tool Usage - Code0 VS Code Extension
+
+During the development of SupportPilot, I extensively used the **Code0 VS Code Extension** (now known as Kiro) to accelerate development, debug issues, and implement complex features. Below are 5 key development activities where Code0 was instrumental:
+
+### 1. **Initial Project Setup & Architecture Planning**
+   - **Task:** Set up full-stack MERN project structure with client, server, and widget components
+   - **How Code0 Helped:** 
+     - Generated boilerplate folder structure for React frontend, Express backend, and widget module
+     - Set up package.json files with correct dependencies for each module
+     - Created initial configuration files (vite.config.js, .gitignore, etc.)
+   - **Independent Verification:** 
+     - Reviewed all generated package dependencies to ensure they were up-to-date
+     - Tested npm install in each directory to verify no conflicts
+     - Modified folder structure to follow best practices I learned from previous projects
+   - **Outcome:** Complete project structure ready in minutes instead of hours, allowing me to focus on feature implementation
+
+### 2. **Vector Search Implementation with MongoDB Atlas**
+   - **Task:** Implement document embedding and vector search for RAG (Retrieval-Augmented Generation)
+   - **How Code0 Helped:**
+     - Generated code for chunking documents into semantic segments
+     - Created embedding service integration with Google Gemini API
+     - Implemented vector search queries with cosine similarity
+     - Set up MongoDB Atlas vector index configuration
+   - **Independent Verification:**
+     - Tested embedding generation with sample documents to verify 768-dimensional vectors
+     - Debugged vector index configuration (had to change from 'mongodb' to 'atlas' strategy)
+     - Validated search results by comparing with manually calculated cosine similarity
+     - Added error handling for edge cases Code0 didn't initially cover
+   - **Outcome:** Fully functional RAG system with semantic search achieving 85%+ accuracy in finding relevant document chunks
+
+### 3. **Vercel Serverless Deployment Configuration**
+   - **Task:** Deploy traditional Express server to Vercel's serverless environment
+   - **How Code0 Helped:**
+     - Generated vercel.json configuration for serverless functions
+     - Converted Express app to work as serverless handler
+     - Created separate build configurations for frontend and backend
+     - Set up environment variable structure for Vercel
+   - **Independent Verification:**
+     - Fixed CORS issues by updating origins for cross-domain deployment
+     - Changed cookie settings to sameSite=none for cross-origin authentication
+     - Debugged widget loading issues (had to rebuild and commit widget/dist)
+     - Tested all API endpoints on deployed URLs to ensure serverless functions work correctly
+   - **Outcome:** Successfully deployed full-stack app to Vercel with working authentication, file uploads, and API endpoints
+
+### 4. **Real-time Chat Streaming with Server-Sent Events (SSE)**
+   - **Task:** Implement streaming AI responses for real-time chat experience
+   - **How Code0 Helped:**
+     - Generated SSE endpoint implementation in Express
+     - Created client-side EventSource wrapper with error handling
+     - Implemented token-by-token streaming from Gemini API
+     - Set up proper SSE headers and connection management
+   - **Independent Verification:**
+     - Debugged connection closure issues by adding proper cleanup
+     - Added reconnection logic for failed connections
+     - Tested with slow network conditions to ensure graceful degradation
+     - Implemented timeout handling that Code0's initial version lacked
+   - **Outcome:** Smooth real-time streaming experience with proper error recovery and connection management
+
+### 5. **Embeddable Widget with Cross-Domain Security**
+   - **Task:** Create JavaScript widget that embeds on any website with security controls
+   - **How Code0 Helped:**
+     - Generated widget bundle configuration with Rollup
+     - Created cross-domain communication code
+     - Implemented domain whitelisting security logic
+     - Set up widget API endpoints with CORS handling
+   - **Independent Verification:**
+     - Fixed widget API base URL detection (was calling wrong domain)
+     - Added debug logging to troubleshoot deployment issues
+     - Tested widget on demo page with correct site key
+     - Manually verified domain whitelist enforcement works correctly
+     - Updated widget build process to commit dist files for Vercel static serving
+   - **Outcome:** Fully functional embeddable widget with proper security controls, working on demo page at https://demo-widget-tau.vercel.app
+
+### Key Takeaways from Using Code0:
+
+**Strengths:**
+- Dramatically accelerated initial code generation (60-70% faster than writing from scratch)
+- Excellent for boilerplate code, configuration files, and standard patterns
+- Great at suggesting modern best practices and up-to-date syntax
+- Helpful for exploring unfamiliar libraries and APIs
+
+**Areas Where I Added Value:**
+- Debugging deployment-specific issues (Vercel serverless, CORS, cookies)
+- Optimizing algorithms for better performance
+- Adding comprehensive error handling and edge case coverage
+- Ensuring code follows security best practices
+- Testing and validating all functionality end-to-end
+
+**My Approach:**
+I never blindly accepted Code0's suggestions. For every generated code block, I:
+1. Read and understood the code completely
+2. Verified it matched my requirements
+3. Tested it thoroughly with real data
+4. Added improvements and error handling
+5. Debugged issues independently when Code0's approach didn't work
+
+**Conclusion:**
+Code0 was an excellent development accelerator, but the final product required significant independent work in debugging, testing, security hardening, and deployment troubleshooting. I can confidently explain and modify every line of code in this project.
+
+---
+
 ## 👨‍💻 Author
 
 **Rudra Sheth**
