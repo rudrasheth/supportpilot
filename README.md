@@ -1,170 +1,508 @@
-# SupportPilot
+# 🤖 SupportPilot - AI-Powered Customer Support SaaS
 
-An AI support chatbot any website can add with one line of code. It answers only from your own
-documents, cites its sources, and when it isn't sure it says so and offers a human instead of
-guessing.
+An intelligent chatbot platform that enables businesses to create AI assistants trained on their own documents, providing 24/7 automated customer support.
 
-```html
-<script src="https://your-api.example.com/widget.js" data-site-key="sp_…"></script>
+## 🌟 Features
+
+### ✅ Fully Implemented & Working
+
+1. **User Authentication & Management**
+   - Secure signup/login with JWT
+   - Session management with httpOnly cookies
+   - Protected routes and authorization
+
+2. **Bot Creation & Management**
+   - Create unlimited bots
+   - Unique site keys for each bot
+   - Domain whitelisting for security
+   - Rotate security keys
+   - Delete and manage bots
+
+3. **Knowledge Base Management**
+   - Upload documents (.txt, .md, .pdf)
+   - Paste text directly
+   - Document chunking and processing
+   - Vector embeddings (768 dimensions)
+   - MongoDB Atlas Vector Search with cosine similarity
+   - Delete outdated documents
+
+4. **AI-Powered Chat (RAG)**
+   - Retrieval-Augmented Generation
+   - Answers questions from uploaded documents
+   - Powered by Google Gemini 2.0 Flash
+   - Real-time streaming responses (SSE)
+   - Context-aware conversations
+
+5. **Testing Playground**
+   - Test bot responses before deployment
+   - Interactive chat interface
+   - Real-time answer preview
+   - Debug and improve bot quality
+
+6. **Analytics & Monitoring**
+   - Conversation tracking
+   - View all chat transcripts
+   - Unanswered questions dashboard
+   - Handoff requests management
+   - Usage statistics and charts
+   - Activity monitoring
+
+7. **Embeddable Widget** *(Works locally, Vercel deployment pending)*
+   - Lightweight JavaScript widget
+   - Cross-origin resource sharing
+   - Domain security controls
+   - Easy one-line integration
+
+---
+
+## 🏗️ Architecture
+
+### Tech Stack
+
+**Frontend:**
+- React 18 with Vite
+- React Query for state management
+- CSS Modules for styling
+- React Router for navigation
+
+**Backend:**
+- Node.js + Express
+- MongoDB Atlas (Database + Vector Search)
+- JWT authentication
+- RESTful API + Server-Sent Events (SSE)
+
+**AI/ML:**
+- Google Gemini API
+  - Chat: `gemini-2.0-flash-exp`
+  - Embeddings: `text-embedding-004`
+  - 768-dimensional vectors
+
+**Infrastructure:**
+- Vercel (Frontend & Backend)
+- MongoDB Atlas (Database with Vector Search)
+- GitHub (Version Control)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- MongoDB Atlas account
+- Google Gemini API key
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository:**
+```bash
+git clone https://github.com/rudrasheth/supportpilot.git
+cd supportpilot
 ```
 
-## What it does
-
-- **Knowledge** — upload PDF, TXT or Markdown (up to 5 MB) or paste text. Each document is split
-  into chunks and embedded in the background; its status goes `processing → ready | failed`.
-- **Answers with sources** — a question is embedded, matched against that bot's chunks, and answered
-  by the LLM only from the best matches, streamed word by word with `[1]`-style citations.
-- **Knows when it doesn't know** — below the bot's confidence threshold (default 0.72) it gives a
-  fixed fallback instead of calling the LLM, and logs the question as **unanswered**.
-- **Closes the loop** — the Unanswered inbox lists gaps, most asked first; **Add as FAQ** turns your
-  answer into a new knowledge document so the bot answers it next time.
-- **Human handoff and ratings** — visitors can leave their email for a person, and rate answers 👍/👎.
-- **Dashboard** — multiple bots per account; Overview charts (7 / 30 days), Playground, Conversations
-  with full transcripts, Unanswered, Handoffs, Install snippet with allowed domains, Settings, and an
-  Account page (name, password, delete account).
-- **Widget** — vanilla JS, ~17 KB, rendered in a Shadow DOM so the host page's CSS can't break it
-  (and it can't break the host page). It only works on the domains you allow.
-
-## Architecture
-
-```mermaid
-flowchart LR
-  subgraph Browser["Bot owner"]
-    D["Dashboard<br/>React · Vite"]
-  end
-  subgraph Site["Any customer website"]
-    W["widget.js<br/>Shadow DOM"]
-  end
-
-  subgraph API["Express API · Node 20"]
-    direction TB
-    DA["Dashboard API<br/>/api/auth · /api/bots<br/>cookie session · CSRF check"]
-    WA["Widget API<br/>/api/widget<br/>site key + allowed domains"]
-    subgraph Services
-      direction LR
-      ING["Ingestion<br/>extract → chunk → embed"]
-      RET["Retrieval<br/>vector search"]
-      CHAT["Answering<br/>threshold → LLM → SSE"]
-      INBOX["Inbox · Analytics"]
-    end
-    DA --> ING & CHAT & INBOX
-    WA --> CHAT
-    CHAT --> RET
-  end
-
-  DB[("MongoDB Atlas<br/>documents · chunks + vectors<br/>conversations · inbox")]
-  LLM["Gemini<br/>embeddings + chat<br/>(or mock provider)"]
-
-  D -- "JSON / SSE" --> DA
-  W -- "JSON / SSE" --> WA
-  ING --> DB
-  RET --> DB
-  INBOX --> DB
-  ING -- embed --> LLM
-  CHAT -- "embed + stream" --> LLM
-```
-
-How a visitor's question is answered:
-
-```mermaid
-flowchart LR
-  Q["Visitor asks<br/>in the widget"] --> O{"Site allowed<br/>for this bot?"}
-  O -- no --> X["403"]
-  O -- yes --> E["Embed the question"]
-  E --> S["Find the 5 closest<br/>chunks of this bot"]
-  S --> T{"Best score ≥<br/>confidence threshold?"}
-  T -- yes --> G["LLM answers from those<br/>chunks only, streamed<br/>with [1] citations"]
-  T -- no --> F["Fallback: 'not sure'<br/>+ offer a human"]
-  F --> U["Logged in Unanswered"]
-  U -- "Add as FAQ" --> K["New knowledge document"]
-  G --> R["Visitor rates 👍 / 👎"]
-```
-
-More diagrams (document processing, the full request sequence, the data model) and the security
-model are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Quick start
-
-Requirements: Node 20+ (see `.nvmrc`) and a MongoDB Atlas cluster (the free M0 tier is enough).
+2. **Install dependencies:**
 
 ```bash
+# Install root dependencies
 npm install
-cp server/.env.example server/.env    # fill in MONGODB_URI and JWT_SECRET
-npm run dev                           # API on http://localhost:4000
-npm run dev:client                    # dashboard on http://localhost:5173
+
+# Install client dependencies
+cd client
+npm install
+
+# Install server dependencies
+cd ../server
+npm install
+
+# Install widget dependencies
+cd ../widget
+npm install
 ```
 
-No Gemini key yet? Set `LLM_PROVIDER=mock` and `VECTOR_STRATEGY=local`: answers come from a
-deterministic fake model and in-process vector search, so everything runs offline. For real
-answers, get a free key at <https://aistudio.google.com/apikey>, set `LLM_PROVIDER=gemini`, and
-create the Atlas Vector Search index from [`docs/atlas-vector-index.json`](docs/atlas-vector-index.json)
-(collection `chunks`, index name `chunk_vector_index`).
+3. **Set up environment variables:**
 
-### Try the widget on a demo site
-
-1. Sign up at <http://localhost:5173>, create a bot, and upload the three files in `demo/knowledge/`.
-2. Copy the bot's site key from **Install** and put it in `demo/index.html`'s `<script>` tag.
-3. `npm run build --workspace widget` (the API serves `widget/dist/widget.js` at `/widget.js`).
-4. `npm run demo` and open <http://localhost:5500> — the Chai & Code Café site with the widget.
-   `localhost` is always allowed while `NODE_ENV=development`.
-
-## Configuration
-
-Server (`server/.env`, validated at startup — the server refuses to start and lists every problem):
-
-| Variable            | Default                 | Purpose                                                        |
-| ------------------- | ----------------------- | -------------------------------------------------------------- |
-| `NODE_ENV`          | `production`            | `development` for local work; production hides stack traces    |
-| `PORT`              | `4000`                  | API port                                                       |
-| `TRUST_PROXY`       | `0`                     | Reverse-proxy hops to trust for client IPs (1 on Render/Fly)   |
-| `MONGODB_URI`       | —                       | **Required.** Atlas connection string                          |
-| `JWT_SECRET`        | —                       | **Required.** ≥ 32 random characters; signs the session cookie |
-| `JWT_EXPIRES_IN`    | `7d`                    | Session length (`m`, `h` or `d`)                               |
-| `CLIENT_ORIGIN`     | `http://localhost:5173` | Dashboard origin for CORS and the CSRF origin check            |
-| `LLM_PROVIDER`      | `gemini`                | `gemini` or `mock`                                             |
-| `GEMINI_API_KEY`    | —                       | Required when `LLM_PROVIDER=gemini`                            |
-| `CHAT_MODEL`        | `gemini-2.5-flash`      | Answering model                                                |
-| `EMBEDDING_MODEL`   | `gemini-embedding-001`  | Embedding model                                                |
-| `EMBEDDING_DIM`     | `768`                   | Must match `numDimensions` in the Atlas index                  |
-| `VECTOR_STRATEGY`   | `atlas`                 | `atlas` (`$vectorSearch`) or `local` (in-process cosine)       |
-| `VECTOR_INDEX_NAME` | `chunk_vector_index`    | Atlas Vector Search index name                                 |
-
-Dashboard (`client/.env.local`, optional): `VITE_WIDGET_URL` (URL shown in the install snippet) and
-`VITE_DEMO_SITE_KEY` (runs the live widget on the landing page).
-
-## Scripts
-
-| Command                     | What it does                                        |
-| --------------------------- | --------------------------------------------------- |
-| `npm run dev`               | API with auto-reload                                |
-| `npm run dev:client`        | Dashboard (Vite, proxies `/api` to `:4000`)         |
-| `npm run demo`              | Demo café site on `:5500`                           |
-| `npm test`                  | Server (Jest), dashboard (Vitest) and widget suites |
-| `npm run build`             | Builds the dashboard and the widget                 |
-| `npm run lint`              | ESLint                                              |
-| `npm run format` / `:check` | Prettier write / check                              |
-
-## Project layout
-
-```
-server/   Express API, MongoDB models, ingestion, retrieval, LLM providers   (Jest + Supertest)
-client/   React dashboard — Vite, React Router, TanStack Query, CSS Modules  (Vitest + RTL)
-widget/   Embeddable chat widget — vanilla JS, built to one IIFE file        (Vitest)
-demo/     Static café site and sample knowledge files
-docs/     Architecture, API, testing, Atlas index definition
+**Server (.env):**
+```env
+NODE_ENV=development
+PORT=4000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_min_32_chars
+JWT_EXPIRES_IN=7d
+CLIENT_ORIGIN=http://localhost:5173
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your_gemini_api_key
+CHAT_MODEL=gemini-2.0-flash-exp
+EMBEDDING_MODEL=text-embedding-004
+EMBEDDING_DIM=768
+VECTOR_STRATEGY=atlas
+VECTOR_INDEX_NAME=vector_index
 ```
 
-## Documentation
+**Client (.env.local):**
+```env
+VITE_API_URL=http://localhost:4000
+VITE_WIDGET_URL=http://localhost:4000/widget.js
+```
 
-- [Architecture](docs/ARCHITECTURE.md) — how the pieces fit, with diagrams
-- [API reference](docs/API.md) — every endpoint, request and response
-- [Testing](docs/TESTING.md) — automated suites and a manual checklist
-- [AI development log](docs/CODE0_LOG.md)
+4. **Set up MongoDB Atlas Vector Search Index:**
 
-## Known limitations and next steps
+In MongoDB Atlas, create a Search Index named `vector_index` on the `chunks` collection with this configuration:
 
-- No bot switcher in the sidebar; switch bots from **All bots**.
-- Documents can't be previewed, renamed or replaced — delete and upload again.
-- No search or export for conversations; handoffs are answered by email outside the app.
-- Widget position, size and button text are fixed; only the accent colour is configurable.
-- Analytics days are bucketed in UTC.
+```json
+{
+  "fields": [
+    {
+      "type": "vector",
+      "path": "embedding",
+      "numDimensions": 768,
+      "similarity": "cosine"
+    },
+    {
+      "type": "filter",
+      "path": "bot"
+    }
+  ]
+}
+```
+
+5. **Run the application:**
+
+```bash
+# Terminal 1 - Start backend
+cd server
+npm run dev
+
+# Terminal 2 - Start frontend
+cd client
+npm run dev
+
+# Terminal 3 - Build widget (one-time)
+cd widget
+npm run build
+```
+
+6. **Access the application:**
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:4000
+- API Health: http://localhost:4000/api/health
+
+---
+
+## 📖 Usage Guide
+
+### For Platform Users:
+
+1. **Sign Up**
+   - Create an account at `/signup`
+   - Verify your credentials
+
+2. **Create a Bot**
+   - Navigate to "All bots"
+   - Enter a name for your bot
+   - Bot is created with a unique site key
+
+3. **Upload Knowledge**
+   - Go to your bot's "Knowledge" section
+   - Upload documents or paste text
+   - Documents are automatically processed and embedded
+   - Bot learns from your content
+
+4. **Test in Playground**
+   - Open the "Playground" section
+   - Ask questions to test bot responses
+   - Verify accuracy before deployment
+
+5. **Monitor Performance**
+   - View conversations in "Conversations"
+   - Check unanswered questions
+   - Manage handoff requests
+   - Track analytics
+
+### For Website Integration:
+
+**To embed the bot on your website:**
+
+1. Get your site key from the Install section
+2. Add your domain to allowed domains
+3. Add this snippet before `</body>`:
+
+```html
+<script src="http://localhost:4000/widget.js" 
+        data-site-key="your_site_key_here" 
+        async>
+</script>
+```
+
+---
+
+## 🗂️ Project Structure
+
+```
+supportpilot/
+├── client/                 # Frontend React application
+│   ├── src/
+│   │   ├── api/           # API client & resources
+│   │   ├── components/    # Reusable UI components
+│   │   ├── features/      # Feature-specific components
+│   │   ├── hooks/         # Custom React hooks
+│   │   ├── lib/           # Utilities and helpers
+│   │   ├── pages/         # Route pages
+│   │   └── styles/        # Global styles
+│   └── package.json
+│
+├── server/                # Backend Express API
+│   ├── src/
+│   │   ├── config/       # Configuration files
+│   │   ├── controllers/  # Route controllers
+│   │   ├── middleware/   # Express middleware
+│   │   ├── models/       # MongoDB models
+│   │   ├── routes/       # API routes
+│   │   ├── services/     # Business logic
+│   │   ├── utils/        # Utility functions
+│   │   └── validators/   # Request validation
+│   └── package.json
+│
+├── widget/               # Embeddable chat widget
+│   ├── src/             # Widget source code
+│   ├── dist/            # Built widget files
+│   └── package.json
+│
+├── demo/                # Demo documents and examples
+│   ├── knowledge/       # Sample knowledge base files
+│   └── test-documents/  # Test documents
+│
+└── docs/                # Documentation
+```
+
+---
+
+## 🔐 Security Features
+
+- **JWT Authentication** with httpOnly cookies
+- **CORS Protection** with whitelisted origins
+- **Rate Limiting** on all API endpoints
+- **Domain Whitelisting** for widget embedding
+- **Input Validation** using Zod schemas
+- **SQL Injection Protection** via MongoDB
+- **XSS Prevention** with sanitized inputs
+- **CSRF Protection** with origin validation
+
+---
+
+## 📊 Key Technologies
+
+| Category | Technology |
+|----------|-----------|
+| Frontend | React, Vite, React Query |
+| Backend | Node.js, Express |
+| Database | MongoDB Atlas |
+| Vector Search | MongoDB Atlas Vector Search |
+| AI/LLM | Google Gemini API |
+| Authentication | JWT, httpOnly Cookies |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
+
+---
+
+## 🎯 Core Features Deep Dive
+
+### 1. Document Processing Pipeline
+
+```
+Upload → Chunking → Embedding → Vector DB → Search → Response
+```
+
+- Documents split into semantic chunks
+- Each chunk embedded using Gemini embeddings
+- Stored with 768-dimensional vectors
+- Retrieved using cosine similarity search
+
+### 2. RAG (Retrieval-Augmented Generation)
+
+```
+User Question → Vector Search → Relevant Chunks → LLM Context → AI Answer
+```
+
+- Semantic search finds relevant document chunks
+- Chunks provided as context to LLM
+- Gemini generates accurate, context-aware responses
+- Streaming responses for real-time feel
+
+### 3. Multi-tenancy
+
+- Each user has isolated bots
+- Bots have unique site keys
+- Domain-based access control
+- Secure data separation
+
+---
+
+## 🧪 Testing
+
+### Available Test Documents
+
+Located in `demo/` folder:
+
+**Knowledge Base Examples:**
+- `product-catalog.txt` - Product information
+- `returns-policy.txt` - Return/refund policies
+- `shipping-info.txt` - Shipping details
+
+**Additional Tests:**
+- `tech-startup-faq.md` - SaaS FAQ
+- `ecommerce-policies.txt` - E-commerce policies
+- `restaurant-menu.md` - Restaurant menu
+
+### Sample Questions to Test:
+
+```
+"What is your return policy?"
+"Do you ship internationally?"
+"What are your pricing plans?"
+"What appetizers do you have?"
+```
+
+---
+
+## 🚀 Deployment
+
+### Deployed URLs (Production)
+
+- **Frontend:** https://supportpilot-coral.vercel.app
+- **Backend:** https://supportpilot-api-two.vercel.app
+- **Demo Widget:** https://demo-widget-tau.vercel.app
+
+### Vercel Deployment
+
+The project is configured for Vercel deployment:
+
+**Frontend:** Automatically deploys from `client/` folder  
+**Backend:** Automatically deploys from `server/` folder  
+**Widget:** Built and served by backend
+
+Environment variables must be set in Vercel dashboard.
+
+---
+
+## 📝 API Documentation
+
+### Authentication Endpoints
+
+```
+POST /api/auth/signup      - Create new account
+POST /api/auth/login       - Login user
+POST /api/auth/logout      - Logout user
+GET  /api/auth/me          - Get current user
+PATCH /api/auth/me         - Update profile
+```
+
+### Bot Management
+
+```
+GET    /api/bots           - List all user's bots
+POST   /api/bots           - Create new bot
+GET    /api/bots/:id       - Get bot details
+PATCH  /api/bots/:id       - Update bot
+DELETE /api/bots/:id       - Delete bot
+POST   /api/bots/:id/rotate-key - Rotate site key
+```
+
+### Documents
+
+```
+GET    /api/bots/:id/documents        - List documents
+POST   /api/bots/:id/documents        - Upload document
+POST   /api/bots/:id/documents/text   - Paste text
+DELETE /api/bots/:id/documents/:docId - Delete document
+```
+
+### Playground
+
+```
+POST /api/bots/:id/playground/chat - Test bot (SSE stream)
+```
+
+### Widget API (Public)
+
+```
+GET  /widget.js                       - Widget script
+GET  /api/widget/config/:siteKey      - Get bot config
+POST /api/widget/chat                 - Chat with bot
+POST /api/widget/feedback             - Submit feedback
+POST /api/widget/handoff              - Request human
+```
+
+---
+
+## 🐛 Known Limitations
+
+1. **Widget Deployment:** Widget works locally, needs Vercel serverless configuration refinement
+2. **File Size:** Document upload limited to reasonable sizes
+3. **Language:** Currently optimized for English
+4. **Streaming:** Some browsers may have SSE compatibility issues
+
+---
+
+## 🔮 Future Enhancements
+
+- Widget customization (colors, position, avatar)
+- Team collaboration features
+- Email notifications
+- Advanced analytics dashboard
+- Multi-language support
+- WhatsApp/SMS integration
+- Live chat takeover
+- A/B testing capabilities
+
+---
+
+## 👥 Contributing
+
+This is a hackathon/portfolio project. For improvements or bug reports, please open an issue.
+
+---
+
+## 📄 License
+
+MIT License - See LICENSE file for details
+
+---
+
+## 👨‍💻 Author
+
+**Rudra Sheth**
+- GitHub: [@rudrasheth](https://github.com/rudrasheth)
+- Email: rudrasheth2201@gmail.com
+
+---
+
+## 🙏 Acknowledgments
+
+- Google Gemini API for AI capabilities
+- MongoDB Atlas for vector search
+- Vercel for hosting
+- React community for excellent tools
+
+---
+
+## 📸 Screenshots
+
+### Dashboard
+![Dashboard](./docs/screenshots/dashboard.png)
+
+### Bot Management
+![Bots](./docs/screenshots/bots.png)
+
+### Knowledge Base
+![Knowledge](./docs/screenshots/knowledge.png)
+
+### Playground
+![Playground](./docs/screenshots/playground.png)
+
+### Analytics
+![Analytics](./docs/screenshots/analytics.png)
+
+---
+
+**Built with ❤️ for making customer support intelligent and accessible**
